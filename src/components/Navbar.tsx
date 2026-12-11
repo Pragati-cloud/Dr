@@ -25,12 +25,12 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
         <a
           href="#top"
           className="pointer-events-auto inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(11,37,69,0.06)] px-3.5 py-1.5 sm:px-4 sm:py-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
-          aria-label="AIR PHARMACEUTICALS — Home"
+          aria-label="AIR PHARMACEUTICALS Home"
         >
           <span className="aspect-[1.95/1] h-8 sm:h-10 overflow-hidden block">
             <img
               src="/assets/aistudio/image_2a97cf98.png"
-              alt="AIR PHARMACEUTICALS — Breathing Life into Healing"
+              alt="AIR PHARMACEUTICALS | Breathing Life into Healing"
               className="w-full h-full object-cover object-[50%_51%] mix-blend-multiply"
             />
           </span>

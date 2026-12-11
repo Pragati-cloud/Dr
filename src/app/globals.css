@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-size: 15px;
     color: #0f172a;
     background-color: #ffffff;
   }

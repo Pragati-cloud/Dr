@@ -150,7 +150,7 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
 
               <div className="p-2.5 sm:p-3 bg-slate-50 border-b border-slate-200">
                 <LocationMap
-                  title="AIR PHARMACEUTICALS — Marketing Office"
+                  title="AIR PHARMACEUTICALS | Marketing Office"
                   subtitle="E-1407, Express Green, Sector-1, Vaishali, Ghaziabad, Uttar Pradesh – 201010, India"
                   badgeText="Vaishali · Sector 1"
                   searchQueries={MARKETING_OFFICE_QUERIES}
@@ -485,49 +485,49 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                 )}
               </div>
 
-              <div className="bg-gradient-to-br from-[#F4F8FC] to-sky-50/50 border-t border-slate-200 p-3.5 sm:px-5 sm:py-4 space-y-2.5 sm:space-y-3">
+              <div className="bg-gradient-to-br from-[#F4F8FC] to-sky-50/50 border-t border-slate-200 p-4 sm:px-6 sm:py-5 space-y-3 sm:space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-semibold text-[#0B2545]">
+                  <h4 className="text-sm sm:text-[15px] font-semibold text-[#0B2545]">
                     Business Desk &amp; Documentation Support
                   </h4>
-                  <span className="text-[11px] font-medium text-sky-700">
+                  <span className="text-xs sm:text-sm font-medium text-sky-700">
                     Quality · Trust · Innovation · Better Healthcare
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
-                  <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-3.5 space-y-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                  <div className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 space-y-1.5">
                     <div className="flex items-center gap-2 text-sky-700">
                       <FileText className="w-4 h-4 shrink-0" />
-                      <span className="text-xs font-semibold text-[#0B2545]">
+                      <span className="text-sm font-semibold text-[#0B2545]">
                         Product Literature
                       </span>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Official product catalogue, compositions, approved indications, and dosage details.
                     </p>
                   </div>
 
-                  <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-3.5 space-y-1">
+                  <div className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 space-y-1.5">
                     <div className="flex items-center gap-2 text-sky-700">
                       <Building2 className="w-4 h-4 shrink-0" />
-                      <span className="text-xs font-semibold text-[#0B2545]">
+                      <span className="text-sm font-semibold text-[#0B2545]">
                         Distribution Network
                       </span>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Stockist, wholesale, and regional territory partnerships across India.
                     </p>
                   </div>
 
-                  <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-3.5 space-y-1">
+                  <div className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 space-y-1.5">
                     <div className="flex items-center gap-2 text-sky-700">
                       <ShieldCheck className="w-4 h-4 shrink-0" />
-                      <span className="text-xs font-semibold text-[#0B2545]">
+                      <span className="text-sm font-semibold text-[#0B2545]">
                         Institutional Supply
                       </span>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Dedicated coordination for physicians, hospitals, and healthcare institutions.
                     </p>
                   </div>

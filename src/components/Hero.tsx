@@ -124,7 +124,7 @@ export function Hero({ onSelectProduct }: HeroProps) {
             <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-white/95 shadow-[0_12px_36px_rgba(11,37,69,0.07)] p-5 sm:p-6">
               <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
                 Specialised respiratory medicine, allergy management, inhalation therapy,
-                anti-infective treatments, and nutritional healthcare—combining scientific
+                anti-infective treatments, and nutritional healthcare, combining scientific
                 integrity with strong clinician partnerships.
               </p>
             </div>

@@ -87,22 +87,22 @@ export function BrochureGallery() {
                   key={sheet.page}
                   type="button"
                   onClick={() => setSelectedIndex(idx)}
-                  className={`flex-1 w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 ${
+                  className={`flex-1 w-full text-left px-4 py-3 flex items-center justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 ${
                     isSelected
                       ? 'bg-sky-50 text-[#0B2545]'
                       : 'bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="font-mono text-[10px] text-sky-700 font-medium tabular-nums">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="font-mono text-xs text-sky-700 font-medium tabular-nums">
                       Page 0{sheet.page}
                     </div>
-                    <div className={`text-xs truncate ${isSelected ? 'font-semibold' : 'font-medium'}`}>
+                    <div className={`text-sm sm:text-[15px] leading-snug truncate ${isSelected ? 'font-semibold' : 'font-medium'}`}>
                       {sheet.title}
                     </div>
                   </div>
                   <span
-                    className={`text-xs font-medium whitespace-nowrap shrink-0 ${
+                    className={`text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 ${
                       isSelected ? 'text-sky-700' : 'text-slate-400'
                     }`}
                   >

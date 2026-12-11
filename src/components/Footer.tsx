@@ -8,7 +8,7 @@ export function Footer() {
               <div className="aspect-[1.95/1] w-36 sm:w-40 overflow-hidden">
                 <img
                   src="/assets/aistudio/image_2a97cf98.png"
-                  alt="AIR PHARMACEUTICALS — Breathing Life into Healing"
+                  alt="AIR PHARMACEUTICALS | Breathing Life into Healing"
                   className="w-full h-full object-cover object-[50%_51%]"
                 />
               </div>
