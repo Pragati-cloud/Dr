@@ -47,7 +47,7 @@ export function BrochureGallery() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
           {/* Compact mobile horizontal page selector */}
           <div
             className="lg:hidden flex overflow-x-auto gap-2 pb-1"
@@ -79,7 +79,7 @@ export function BrochureGallery() {
           </div>
 
           {/* Desktop vertical brochure index */}
-          <div className="hidden lg:block lg:col-span-5 divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+          <div className="hidden lg:flex lg:flex-col lg:col-span-5 divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
             {BROCHURE_SHEETS.map((sheet, idx) => {
               const isSelected = idx === selectedIndex;
               return (
@@ -87,7 +87,7 @@ export function BrochureGallery() {
                   key={sheet.page}
                   type="button"
                   onClick={() => setSelectedIndex(idx)}
-                  className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 ${
+                  className={`flex-1 w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 ${
                     isSelected
                       ? 'bg-sky-50 text-[#0B2545]'
                       : 'bg-white text-slate-700 hover:bg-slate-50'
@@ -113,7 +113,7 @@ export function BrochureGallery() {
             })}
           </div>
 
-          <div className="lg:col-span-7 bg-[#F4F8FC] border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs">
+          <div className="lg:col-span-7 flex flex-col bg-[#F4F8FC] border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 mb-3 border-b border-slate-200">
               <div className="min-w-0">
                 <div className="text-xs sm:text-sm font-bold text-[#0B2545] truncate">
@@ -152,7 +152,8 @@ export function BrochureGallery() {
               </div>
             </div>
 
-            <div className="max-w-[320px] mx-auto bg-white border border-slate-200 rounded-lg p-2 shadow-sm overflow-hidden">
+            <div className="flex-1 flex items-center justify-center">
+              <div className="w-full max-w-[320px] mx-auto bg-white border border-slate-200 rounded-lg p-2 shadow-sm overflow-hidden">
               <motion.div
                 key={selectedSheet.page}
                 initial={{ opacity: 0, y: 6 }}
@@ -199,6 +200,7 @@ export function BrochureGallery() {
                   </div>
                 )}
               </motion.div>
+              </div>
             </div>
           </div>
         </div>
