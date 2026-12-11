@@ -7,8 +7,10 @@ export function Footer() {
             <div className="inline-block bg-white rounded-xl px-3.5 py-2 shadow-sm border border-white/15">
               <div className="aspect-[1.95/1] w-36 sm:w-40 overflow-hidden">
                 <img
-                  src="/assets/aistudio/image_2a97cf98.png"
+                  src="/assets/aistudio/image_2a97cf98.webp"
                   alt="AIR PHARMACEUTICALS | Breathing Life into Healing"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[50%_51%]"
                 />
               </div>

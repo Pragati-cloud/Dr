@@ -2,7 +2,7 @@
 
 import { ArrowRight, ArrowUpRight, Wind } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PRODUCTS, type PharmaProduct } from '../data/pharmaData';
 import { PackIllustration } from './PackIllustration';
 
@@ -22,6 +22,17 @@ const FEATURED_PRODUCTS: { product: PharmaProduct; shortLabel: string }[] = [
 export function Hero({ onSelectProduct }: HeroProps) {
   const [activeId, setActiveId] = useState<string>(FEATURED_PRODUCTS[1].product.id);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {});
+    }
+  }, []);
 
   const activeEntry =
     FEATURED_PRODUCTS.find((entry) => entry.product.id === activeId) ?? FEATURED_PRODUCTS[1];
@@ -35,12 +46,14 @@ export function Hero({ onSelectProduct }: HeroProps) {
       {/* Looping 3D Crystalline Glass Lungs Video Backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover object-[50%_45%] scale-[1.14] opacity-95"
+          disablePictureInPicture
+          preload="metadata"
+          className="w-full h-full object-cover object-[50%_45%] scale-[1.14] opacity-95 will-change-transform"
         >
           <source
             src="/assets/aistudio/gemini_generated_video_0e2ebf04_e32b5717.mp4"

@@ -170,6 +170,8 @@ export function BrochureGallery() {
                     <img
                       src={selectedSheet.image}
                       alt={selectedSheet.title}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedPages((prev) => ({ ...prev, [selectedSheet.page]: true }))
@@ -181,8 +183,10 @@ export function BrochureGallery() {
                   <div className="py-12 text-center space-y-2">
                     <div className="aspect-[1.95/1] w-32 mx-auto overflow-hidden">
                       <img
-                        src="/assets/aistudio/image_2a97cf98.png"
+                        src="/assets/aistudio/image_2a97cf98.webp"
                         alt="AIR PHARMACEUTICALS"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-[50%_51%] mix-blend-multiply"
                       />
                     </div>

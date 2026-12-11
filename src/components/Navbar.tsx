@@ -29,7 +29,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
         >
           <span className="aspect-[1.95/1] h-8 sm:h-10 overflow-hidden block">
             <img
-              src="/assets/aistudio/image_2a97cf98.png"
+              src="/assets/aistudio/image_2a97cf98.webp"
               alt="AIR PHARMACEUTICALS | Breathing Life into Healing"
               className="w-full h-full object-cover object-[50%_51%] mix-blend-multiply"
             />

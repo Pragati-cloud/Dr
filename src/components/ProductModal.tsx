@@ -85,6 +85,7 @@ export function ProductModal({ product, onClose, onEnquireProduct }: ProductModa
                     <img
                       src={product.brochureImage}
                       alt={`${product.name} brochure visual aid`}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => setImgFailed(true)}
                       className="w-full h-auto max-h-[190px] sm:max-h-[260px] md:max-h-[390px] object-contain rounded"
@@ -94,8 +95,9 @@ export function ProductModal({ product, onClose, onEnquireProduct }: ProductModa
                   <div className="py-8 px-4 text-center space-y-2">
                     <div className="aspect-[1.95/1] w-28 mx-auto overflow-hidden">
                       <img
-                        src="/assets/aistudio/image_2a97cf98.png"
+                        src="/assets/aistudio/image_2a97cf98.webp"
                         alt="AIR PHARMACEUTICALS"
+                        decoding="async"
                         className="w-full h-full object-cover object-[50%_51%] mix-blend-multiply"
                       />
                     </div>

@@ -180,6 +180,8 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                       <img
                         src={product.productPhoto}
                         alt={`${product.name} product packaging`}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [product.id]: true }))
