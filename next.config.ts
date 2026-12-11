@@ -5,7 +5,7 @@ export default function nextConfig(phase: string): NextConfig {
   const isDev = phase === PHASE_DEVELOPMENT_SERVER;
 
   return {
-    ...(isDev ? {} : { output: 'standalone' as const }),
+    ...(isDev ? {} : { output: 'export' as const }),
     distDir: isDev ? '.next-dev' : '.next',
     agentRules: false,
     experimental: {
