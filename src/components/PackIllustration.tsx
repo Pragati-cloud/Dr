@@ -11,7 +11,7 @@ export function PackIllustration({ productId, className = 'w-full h-full' }: Pac
       const primary = is400 ? '#E11D48' : '#0284C7';
       const secondary = is400 ? '#BE123C' : '#0B2545';
       const badgeLabel = is400 ? '400' : '200';
-      const subLabel = is400 ? '6 mcg + 400 mcg' : '12 mcg + 200 mcg';
+      const subLabel = is400 ? '6 mcg + 400 mcg' : '6 mcg + 200 mcg';
 
       return (
         <svg
