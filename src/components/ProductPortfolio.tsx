@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Check, Eye, FileText, LayoutGrid, Search, Table } from 'lucide-react';
+import { ArrowUpRight, Check, FileText, LayoutGrid, Search, Table } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { PRODUCTS, type PharmaProduct, type TherapeuticFilter } from '../data/pharmaData';
@@ -16,6 +16,15 @@ const FILTER_OPTIONS: { id: TherapeuticFilter; label: string }[] = [
   { id: 'allergy-anti-infective', label: 'Allergy & Anti-Infective' },
   { id: 'nutritional-allied', label: 'Nutritional & Allied Care' },
 ];
+
+const IMAGE_STAGE_BG: Record<string, string> = {
+  'air-cet-m': 'bg-gradient-to-b from-emerald-50/80 via-teal-50/40 to-white',
+  'airpod-200': 'bg-gradient-to-b from-indigo-50/80 via-slate-50/40 to-white',
+  'airform-b-200': 'bg-gradient-to-b from-sky-50/85 via-cyan-50/40 to-white',
+  'airform-b-400': 'bg-gradient-to-b from-rose-50/80 via-pink-50/40 to-white',
+  'airmv-capsules': 'bg-gradient-to-b from-emerald-50/80 via-lime-50/40 to-white',
+  'rair-d': 'bg-gradient-to-b from-amber-50/80 via-orange-50/40 to-white',
+};
 
 export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
   const [filter, setFilter] = useState<TherapeuticFilter>('all');
@@ -37,7 +46,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
   }, [filter, searchQuery]);
 
   return (
-    <section id="portfolio" className="bg-white py-12 sm:py-20 lg:py-28">
+    <section id="portfolio" className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
           <div className="max-w-2xl">
@@ -155,7 +164,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
             </button>
           </div>
         ) : viewMode === 'cards' ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
             {filteredProducts.map((product, idx) => (
               <motion.article
                 key={product.id}
@@ -164,16 +173,17 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.28, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -4 }}
-                className="group bg-white border border-slate-200 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-950/[0.07] rounded-xl sm:rounded-2xl flex flex-col justify-between transition-shadow duration-200 overflow-hidden"
+                whileHover={{ y: -3 }}
+                className="group bg-white border border-slate-200 hover:border-slate-300 hover:shadow-lg rounded-xl flex flex-col justify-between transition-all duration-200 overflow-hidden"
               >
-                <div>
-                  <div className={`h-1 sm:h-1.5 w-full ${product.accentBarClass}`} />
-
+                <div className="flex flex-col">
+                  {/* 1. Product image (fixed-height container) */}
                   <button
                     type="button"
                     onClick={() => onSelectProduct(product)}
-                    className="border-b border-slate-200/70 aspect-[3/2] w-full overflow-hidden relative bg-slate-100 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600"
+                    className={`w-full h-24 md:h-[156px] ${
+                      IMAGE_STAGE_BG[product.id] ?? 'bg-slate-50/70'
+                    } border-b border-slate-100 p-2 md:p-3 overflow-hidden flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600`}
                     aria-label={`View ${product.name} product specifications and brochure sheet`}
                   >
                     {!failedImages[product.id] ? (
@@ -186,86 +196,75 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [product.id]: true }))
                         }
-                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                        className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full p-3 sm:p-4 flex items-center justify-center bg-sky-50/40">
-                        <PackIllustration productId={product.id} className="w-full h-full" />
-                      </div>
+                      <PackIllustration productId={product.id} className="w-full h-full" />
                     )}
-
-                    <span className="hidden sm:inline-flex absolute bottom-2 right-2 items-center gap-1 px-2 py-0.5 rounded-md bg-white/95 group-hover:bg-white border border-slate-200 text-[10px] font-medium text-[#0B2545] shadow-xs transition-colors">
-                      <Eye className="w-3 h-3 text-sky-700" />
-                      <span>Brochure Sheet</span>
-                    </span>
                   </button>
 
-                  <div className="p-2.5 sm:p-4">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-500 mb-1 sm:mb-1.5 min-w-0">
-                      <span className={`font-mono font-semibold tabular-nums shrink-0 ${product.accentTextClass}`}>
+                  {/* Card Body */}
+                  <div className="p-2.5 md:p-4 flex flex-col">
+                    {/* 2. Formulation and pack size in one compact row */}
+                    <div className="flex items-center gap-1 md:gap-1.5 text-[10px] md:text-[11px] text-slate-500 mb-1 md:mb-1.5 min-w-0">
+                      <span className="font-mono font-semibold tabular-nums text-slate-700 shrink-0">
                         {product.index}
                       </span>
-                      <span aria-hidden="true" className="shrink-0">·</span>
+                      <span aria-hidden="true" className="text-slate-300 shrink-0">·</span>
                       <span className="truncate">{product.dosageForm}</span>
-                      <span aria-hidden="true" className="hidden sm:inline">·</span>
-                      <span className="hidden sm:inline tabular-nums shrink-0">{product.packSize}</span>
+                      <span aria-hidden="true" className="hidden md:inline text-slate-300 shrink-0">·</span>
+                      <span className="hidden md:inline tabular-nums shrink-0">{product.packSize}</span>
                     </div>
 
+                    {/* 3. Product name & 4. Composition */}
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
                       className="text-left w-full block cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                     >
-                      <h3 className="font-display text-[13px] sm:text-base font-bold text-[#0B2545] group-hover:text-sky-700 transition-colors leading-snug mb-1">
+                      <h3 className="font-display text-[13px] md:text-base font-bold tracking-tight text-[#0B2545] group-hover:text-sky-700 transition-colors leading-snug mb-0.5 md:mb-1 truncate md:whitespace-normal">
                         {product.name}
                       </h3>
 
-                      <p className="sm:hidden text-[11px] text-slate-600 leading-snug line-clamp-2">
-                        {product.composition}
-                      </p>
-
-                      <p className="hidden sm:block text-xs font-medium text-slate-800 leading-snug mb-2">
+                      <p className="text-[11px] md:text-xs font-medium text-slate-800 leading-snug line-clamp-2 min-h-[1.85rem] md:min-h-[2rem] mb-0 md:mb-1.5">
                         {product.composition}
                       </p>
                     </button>
 
-                    <p className="hidden sm:block text-[11px] text-slate-600 leading-snug mb-2.5">
+                    {/* 5. Therapeutic category (desktop/tablet) */}
+                    <p className="hidden md:block text-[11.5px] text-slate-600 leading-snug line-clamp-1 mb-2.5">
                       <span className="font-semibold text-slate-700">Therapeutic Category:</span>{' '}
                       {product.therapeuticCategory}
                     </p>
 
-                    <ul className="hidden sm:block space-y-1 pt-2 border-t border-slate-100">
+                    {/* 6. Maximum two short benefits (desktop/tablet) */}
+                    <ul className="hidden md:block space-y-1 pt-2.5 border-t border-slate-100">
                       {product.clinicalHighlights.slice(0, 2).map((point) => (
-                        <li key={point} className="flex items-start gap-1.5 text-[11px] text-slate-600 leading-snug">
-                          <Check className={`w-3 h-3 shrink-0 mt-0.5 ${product.accentTextClass}`} />
-                          <span>{point}</span>
+                        <li key={point} className="flex items-start gap-1.5 text-[11.5px] text-slate-600 leading-snug">
+                          <Check className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                          <span className="line-clamp-2">{point}</span>
                         </li>
                       ))}
                     </ul>
-
-                    {product.sourceNote && (
-                      <p className="hidden sm:block text-[10px] text-slate-500 leading-snug mt-2 pt-1.5 border-t border-slate-100">
-                        {product.sourceNote}
-                      </p>
-                    )}
                   </div>
                 </div>
 
-                <div className="px-2.5 py-2 sm:px-4 sm:py-2.5 bg-slate-50/90 border-t border-slate-200/80 flex items-center justify-between gap-2 sm:gap-3">
-                  <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 truncate">
-                    <span className="sm:hidden">{product.rxRequired ? 'Rx' : 'Allied'}</span>
-                    <span className="hidden sm:inline">
+                {/* 7. Footer with Rx label and View Visual Aid */}
+                <div className="px-2.5 py-2 md:px-4 md:py-2.5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between gap-2 md:gap-3">
+                  <span className="text-[10.5px] md:text-[11.5px] font-medium text-slate-500 truncate">
+                    <span className="md:hidden">{product.rxRequired ? 'Rx' : 'Allied'}</span>
+                    <span className="hidden md:inline">
                       {product.rxRequired ? 'Rx Formulation' : 'Nutritional Support'}
                     </span>
                   </span>
                   <button
                     type="button"
                     onClick={() => onSelectProduct(product)}
-                    className="inline-flex items-center gap-0.5 sm:gap-1 text-[11px] font-semibold text-sky-700 hover:text-[#0B2545] transition-colors whitespace-nowrap shrink-0 py-0.5 sm:py-1 px-1 sm:px-1.5 rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                    className="inline-flex items-center gap-0.5 md:gap-1 text-[11px] md:text-xs font-semibold text-[#0B2545] hover:text-sky-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
                   >
-                    <span className="sm:hidden">Details</span>
-                    <span className="hidden sm:inline">View Visual Aid</span>
-                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="md:hidden">Visual Aid</span>
+                    <span className="hidden md:inline">View Visual Aid</span>
+                    <ArrowUpRight className="w-3 h-3 md:w-3.5 md:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>
               </motion.article>

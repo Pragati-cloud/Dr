@@ -37,7 +37,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
         </a>
 
         <nav
-          className="pointer-events-auto hidden md:flex items-center gap-5 lg:gap-7 rounded-full bg-white/92 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(11,37,69,0.06)] px-6 py-2.5 text-sm font-medium text-slate-700"
+          className="pointer-events-auto hidden md:flex items-center gap-6 lg:gap-8 rounded-full bg-white/92 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(11,37,69,0.06)] px-7 py-2.5 text-sm font-medium text-slate-700"
           aria-label="Primary navigation"
         >
           {NAV_LINKS.map((link) => (

@@ -1,10 +1,21 @@
+import { ArrowUpRight, ChevronRight, Info, LayoutGrid, Mail, MapPin, Send } from 'lucide-react';
+
+const NAV_LINKS = [
+  { href: '#about', label: 'About Us & Mission' },
+  { href: '#portfolio', label: 'Product Portfolio' },
+  { href: '#segments', label: 'Therapeutic Segments' },
+  { href: '#partners', label: 'Manufacturing & Distribution' },
+  { href: '#contact', label: 'Contact Us' },
+];
+
 export function Footer() {
   return (
-    <footer className="bg-[#071A33] text-slate-300 pt-10 pb-8 sm:pt-14 sm:pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 pb-7 sm:pb-10 border-b border-white/10">
-          <div className="md:col-span-5 space-y-3">
-            <div className="inline-block bg-white rounded-xl px-3.5 py-2 shadow-sm border border-white/15">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#071A33] via-[#061830] to-[#041224] text-slate-300 pt-12 pb-14 sm:pt-16 sm:pb-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-6 pb-10">
+          {/* Brand Column */}
+          <div className="md:col-span-3 space-y-3.5">
+            <div className="hidden md:inline-block bg-white rounded-xl px-3.5 py-2 shadow-sm border border-white/15">
               <div className="aspect-[1.95/1] w-36 sm:w-40 overflow-hidden">
                 <img
                   src="/assets/aistudio/image_2a97cf98.webp"
@@ -15,72 +26,121 @@ export function Footer() {
                 />
               </div>
             </div>
-            <p className="text-sm font-medium text-sky-200 tracking-[0.01em]">
-              Breathing Life. Building Health.
+            <p className="font-display text-[15px] font-semibold text-white tracking-[0.01em]">
+              Breathing <span className="text-sky-400">Life</span>. Building{' '}
+              <span className="text-sky-400">Health</span>.
             </p>
-            <p className="text-xs text-slate-400 tracking-[0.01em]">
+            <p className="text-xs text-slate-400 tracking-[0.02em]">
               Quality &nbsp;|&nbsp; Integrity &nbsp;|&nbsp; Innovation &nbsp;|&nbsp; Trust
             </p>
           </div>
 
-          <div className="md:col-span-4 space-y-2 text-sm">
-            <h3 className="font-display text-xs font-semibold text-white mb-2">
-              Marketing Office
-            </h3>
-            <p className="text-slate-300 leading-relaxed tracking-[0.01em]">
-              E-1407, Express Green, Sector-1, Vaishali,
+          {/* Marketing Office Column */}
+          <div className="md:col-span-3 md:border-l md:border-white/10 md:pl-7 space-y-3 text-sm">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4 text-sky-400" />
+              </span>
+              <h3 className="font-display text-sm font-semibold text-white">
+                Marketing Office
+              </h3>
+            </div>
+            <p className="text-[13px] text-slate-300 leading-relaxed">
+              E-1407, Express Green, Sector-1,
               <br />
-              Ghaziabad, Uttar Pradesh – 201010, India.
+              Vaishali, Ghaziabad,
+              <br />
+              Uttar Pradesh – 201010, India.
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-2 text-sm">
-            <h3 className="font-display text-xs font-semibold text-white mb-2">Navigation</h3>
-            <ul className="space-y-1.5">
-              <li>
-                <a href="#about" className="hover:text-sky-300 transition-colors">
-                  About Us &amp; Mission
-                </a>
-              </li>
-              <li>
-                <a href="#portfolio" className="hover:text-sky-300 transition-colors">
-                  Product Portfolio
-                </a>
-              </li>
-              <li>
-                <a href="#segments" className="hover:text-sky-300 transition-colors">
-                  Therapeutic Segments
-                </a>
-              </li>
-              <li>
-                <a href="#partners" className="hover:text-sky-300 transition-colors">
-                  Manufacturing &amp; Distribution
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-sky-300 transition-colors">
-                  Contact Us
-                </a>
-              </li>
+          {/* Navigation Column */}
+          <div className="md:col-span-3 md:border-l md:border-white/10 md:pl-7 space-y-3 text-sm">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0">
+                <LayoutGrid className="w-4 h-4 text-sky-400" />
+              </span>
+              <h3 className="font-display text-sm font-semibold text-white">Navigation</h3>
+            </div>
+            <ul className="space-y-2">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="group flex items-center justify-between text-[13px] text-slate-300 hover:text-sky-300 transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-sky-400/70 group-hover:text-sky-300 group-hover:translate-x-0.5 transition-all" />
+                  </a>
+                </li>
+              ))}
             </ul>
+          </div>
+
+          {/* Connect With Us Column */}
+          <div className="md:col-span-3 md:border-l md:border-white/10 md:pl-7 space-y-3 text-sm">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0">
+                <Send className="w-4 h-4 text-sky-400" />
+              </span>
+              <h3 className="font-display text-sm font-semibold text-white">Connect With Us</h3>
+            </div>
+            <p className="text-[13px] text-slate-300 leading-relaxed">
+              For product enquiries, distribution opportunities and business collaborations, please connect with us.
+            </p>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/40 text-xs font-semibold text-white transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-sky-400" />
+              <span>Product &amp; Business Enquiries</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+            </a>
           </div>
         </div>
 
-        <div className="pt-8 space-y-4">
-          <div className="bg-white/[0.04] border border-white/10 rounded-lg p-4 text-xs text-slate-300 leading-relaxed tracking-[0.01em]">
-            <span className="font-semibold text-white">Website Disclaimer:</span> All
-            pharmaceutical products are subject to applicable regulatory approvals and prescription
-            requirements. Product information is intended for healthcare professionals and must be
-            read alongside approved prescribing information. Product availability and indications are
-            subject to applicable approvals.
+        {/* Website Disclaimer Box */}
+        <div className="space-y-6">
+          <div className="flex items-start gap-3.5 bg-white/[0.03] border border-sky-400/20 rounded-xl px-5 py-4 text-xs text-slate-300 leading-relaxed">
+            <span className="w-7 h-7 rounded-full border border-sky-400/40 bg-sky-500/10 flex items-center justify-center shrink-0 mt-0.5">
+              <Info className="w-3.5 h-3.5 text-sky-300" />
+            </span>
+            <p>
+              <span className="font-semibold text-white">Website Disclaimer:</span> All
+              pharmaceutical products are subject to applicable regulatory approvals and prescription
+              requirements. Product information is intended for healthcare professionals and must be
+              read alongside approved prescribing information. Product availability and indications are
+              subject to applicable approvals.
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
             <p>&copy; {new Date().getFullYear()} AIR PHARMACEUTICALS. All Rights Reserved.</p>
-            <p>Respiring a Healthier Tomorrow</p>
+            <p className="text-slate-300">Respiring a Healthier Tomorrow</p>
           </div>
         </div>
       </div>
+
+      {/* Subtle Bottom Wave Accent */}
+      <svg
+        viewBox="0 0 1440 90"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute inset-x-0 bottom-0 w-full h-14 sm:h-16 pointer-events-none opacity-45"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 54C240 20 480 82 720 52C960 22 1200 12 1440 44V90H0V54Z"
+          fill="#0284C7"
+          fillOpacity="0.22"
+        />
+        <path
+          d="M0 68C280 88 560 36 880 56C1120 71 1300 42 1440 28V90H0V68Z"
+          fill="#38BDF8"
+          fillOpacity="0.18"
+        />
+      </svg>
     </footer>
   );
 }
