@@ -1,13 +1,10 @@
 'use client';
 
 import {
-  Activity,
-  Droplets,
   HeartPulse,
   Microscope,
   Pill,
   ShieldCheck,
-  Stethoscope,
   Wind,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -15,12 +12,10 @@ import { THERAPEUTIC_SEGMENTS, WHY_AIR_PILLARS } from '../data/pharmaData';
 
 const SEGMENT_ICONS = [
   Wind,
-  Activity,
-  ShieldCheck,
-  Droplets,
-  Microscope,
+  Pill,
   HeartPulse,
-  Stethoscope,
+  ShieldCheck,
+  Microscope,
 ];
 
 export function TherapeuticAndWhy() {
@@ -74,9 +69,9 @@ export function TherapeuticAndWhy() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             {THERAPEUTIC_SEGMENTS.map((segment, index) => {
-              const Icon = SEGMENT_ICONS[index];
+              const Icon = SEGMENT_ICONS[index] ?? Wind;
               return (
                 <motion.div
                   key={segment.name}
@@ -96,46 +91,21 @@ export function TherapeuticAndWhy() {
                         0{index + 1}
                       </span>
                     </div>
-                    <h3 className="font-display text-sm sm:text-base font-semibold text-white mb-1.5">
+                    <h3 className="font-display text-sm sm:text-base font-semibold text-white mb-2">
                       {segment.name}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed tracking-[0.01em]">
-                      {segment.scope}
-                    </p>
+                    <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-300 leading-snug">
+                      {segment.conditions.map((cond) => (
+                        <li key={cond} className="flex items-start gap-1.5">
+                          <span className="text-sky-400 mt-1 text-[8px]" aria-hidden="true">●</span>
+                          <span>{cond}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </motion.div>
               );
             })}
-
-            <motion.div
-              initial={{ opacity: 1, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.26, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/15 to-[#091E3A] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2.5 sm:mb-3.5">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
-                    <Pill className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
-                  </div>
-                  <span className="font-mono text-[10px] sm:text-xs text-sky-300/80 tabular-nums">08</span>
-                </div>
-                <h3 className="font-display text-sm sm:text-base font-semibold text-white mb-1.5">
-                  Allied Gastrointestinal Care
-                </h3>
-                <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed tracking-[0.01em]">
-                  Supporting upper GI management with acid-suppression and prokinetic formulations.
-                </p>
-              </div>
-              <a
-                href="#portfolio"
-                className="mt-3 sm:mt-4 text-xs font-semibold text-sky-300 hover:text-white underline underline-offset-4 self-start transition-colors"
-              >
-                View Portfolio Range
-              </a>
-            </motion.div>
           </div>
         </div>
 

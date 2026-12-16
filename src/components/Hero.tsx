@@ -113,7 +113,7 @@ export function Hero({ onSelectProduct }: HeroProps) {
               </a>
 
               <a
-                href="/assets/aistudio/Brocuhre_353b3f9d.pdf"
+                href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-5 py-3 text-xs sm:text-sm font-semibold text-slate-800 bg-white/92 hover:bg-white border border-white rounded-full shadow-[0_4px_14px_rgba(11,37,69,0.06)] transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
@@ -136,9 +136,9 @@ export function Hero({ onSelectProduct }: HeroProps) {
             {/* Top Mission Statement Card */}
             <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-white/95 shadow-[0_12px_36px_rgba(11,37,69,0.07)] p-5 sm:p-6">
               <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                Specialised respiratory medicine, allergy management, inhalation therapy,
-                anti-infective treatments, and nutritional healthcare, combining scientific
-                integrity with strong clinician partnerships.
+                High-quality, evidence-based therapies across Respiratory Care, Allergy &amp; Airway
+                Care, Anti-Infective Care, Gastrointestinal Care, and Immunity &amp; Nutritional
+                Support.
               </p>
             </div>
 
@@ -234,7 +234,7 @@ export function Hero({ onSelectProduct }: HeroProps) {
           </div>
 
           <div className="rounded-full bg-white/90 backdrop-blur-md border border-white/95 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-wider text-[#084C7A] uppercase whitespace-nowrap tabular-nums">
-            6 CORE FORMULATIONS · 7+ SEGMENTS
+            6 CORE FORMULATIONS · 5 CARE SEGMENTS
           </div>
         </div>
       </div>

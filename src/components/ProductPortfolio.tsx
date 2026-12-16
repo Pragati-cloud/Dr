@@ -62,7 +62,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
           </div>
 
           <a
-            href="/assets/aistudio/Brocuhre_353b3f9d.pdf"
+            href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium text-[#0B2545] bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto min-h-[38px] sm:min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"

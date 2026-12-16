@@ -31,7 +31,7 @@ export function Footer() {
               <span className="text-sky-400">Health</span>.
             </p>
             <p className="text-xs text-slate-400 tracking-[0.02em]">
-              Quality &nbsp;|&nbsp; Integrity &nbsp;|&nbsp; Innovation &nbsp;|&nbsp; Trust
+              Quality &nbsp;|&nbsp; Safety &nbsp;|&nbsp; Trust &nbsp;|&nbsp; Better Health
             </p>
           </div>
 

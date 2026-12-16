@@ -36,7 +36,7 @@ export function BrochureGallery() {
           </div>
 
           <a
-            href="/assets/aistudio/Brocuhre_353b3f9d.pdf"
+            href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium text-white bg-gradient-to-r from-[#0B2545] to-sky-700 hover:from-sky-700 hover:to-sky-600 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0 self-start md:self-auto min-h-[38px] sm:min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
@@ -194,7 +194,7 @@ export function BrochureGallery() {
                       {selectedSheet.title}
                     </p>
                     <a
-                      href="/assets/aistudio/Brocuhre_353b3f9d.pdf"
+                      href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-block text-xs font-medium text-sky-700 underline"

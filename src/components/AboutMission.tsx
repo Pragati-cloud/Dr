@@ -2,14 +2,14 @@
 
 import { Award, HeartPulse, Microscope, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
-import { MISSION_POINTS, PROMISE_PILLARS } from '../data/pharmaData';
+import { MISSION_POINTS, OUR_COMMITMENT, PROMISE_PILLARS } from '../data/pharmaData';
 import { BrandMark } from './BrandMark';
 
 const KEY_FACTS = [
   { value: 'Vaishali, UP', label: 'Corporate Headquarters' },
   { value: '6', label: 'Core & Allied Formulations' },
-  { value: '7+', label: 'Therapeutic Segments' },
-  { value: 'GMP', label: 'Aligned Manufacturing Partners' },
+  { value: '5', label: 'Therapeutic Segments' },
+  { value: 'GMP', label: 'Compliant Manufacturing Facilities' },
 ];
 
 const PROMISE_ICONS = [ShieldCheck, Award, Microscope, HeartPulse];
@@ -22,10 +22,10 @@ export function AboutMission() {
         <div>
           <div className="mb-4 flex items-center justify-between gap-4">
             <p className="text-xs font-semibold text-sky-700 tracking-[0.12em] uppercase">
-              Our Promise
+              Our Commitment
             </p>
             <p className="font-mono text-xs text-slate-500 hidden sm:block">
-              Quality · Trust · Innovation · Better Healthcare
+              Quality · Safety · Trust · Better Health
             </p>
           </div>
 
@@ -142,12 +142,11 @@ export function AboutMission() {
                 <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-4">
                   <BrandMark className="w-8 h-4 sm:w-9 sm:h-5" inverted />
                   <span className="text-xs font-medium text-sky-300 tracking-wide">
-                    Our Vision
+                    Our Commitment · {OUR_COMMITMENT.tagline}
                   </span>
                 </div>
-                <p className="font-display text-base sm:text-xl font-semibold text-white leading-snug tracking-[0.01em]">
-                  To become a recognised and trusted pharmaceutical brand in India, with a special
-                  commitment to respiratory healthcare and improved quality of life.
+                <p className="font-display text-sm sm:text-base font-medium text-white leading-relaxed tracking-[0.01em]">
+                  {OUR_COMMITMENT.statement}
                 </p>
               </div>
             </div>
@@ -188,7 +187,7 @@ export function AboutMission() {
                 <span className="font-medium text-slate-700">
                   Headquarters · Vaishali, Ghaziabad (UP)
                 </span>
-                <span>Quality · Trust · Innovation · Better Healthcare</span>
+                <span>Quality · Safety · Trust · Better Health</span>
               </div>
             </div>
           </motion.div>
