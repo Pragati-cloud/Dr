@@ -179,7 +179,7 @@ export function ProductModal({ product, onClose, onEnquireProduct }: ProductModa
                   </button>
 
                   <a
-                    href="/assets/aistudio/Brocuhre_353b3f9d.pdf"
+                    href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
