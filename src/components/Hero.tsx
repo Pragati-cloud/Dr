@@ -38,7 +38,7 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-14"
+      className="relative overflow-hidden pt-4 pb-6 sm:pt-6 sm:pb-7 lg:pt-7 lg:pb-8"
       style={{
         background: 'linear-gradient(135deg, #f8fbff 0%, #eaf2fb 50%, #f4f8fd 100%)',
       }}
@@ -53,7 +53,7 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center pb-8 sm:pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center pb-5 sm:pb-6">
           {/* Left Column */}
           <motion.div
             initial={{ opacity: 1, y: 10 }}
