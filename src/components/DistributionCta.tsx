@@ -26,8 +26,8 @@ export function DistributionCta({ onPartnerInquiry, onSelectProduct }: Distribut
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Distribution Opportunities Split Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Tablet Portal Mockup */}
-          <div className="lg:col-span-6">
+          {/* Left Tablet Portal Mockup (desktop only) */}
+          <div className="hidden lg:block lg:col-span-6">
             <div className="relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_18px_45px_rgba(15,23,42,0.08)] p-4 sm:p-6">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="font-display text-sm font-bold text-[#0052CC]">

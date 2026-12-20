@@ -126,7 +126,7 @@ export const PRODUCTS: PharmaProduct[] = [
     accentTextClass: 'text-teal-700',
     accentBgClass: 'bg-teal-50/70',
     indicationSummary:
-      'Dual control for allergic airways — useful in allergic rhinitis, seasonal allergies, perennial allergic symptoms, allergic asthma, and urticaria.',
+      'Dual control for allergic airways, useful in allergic rhinitis, seasonal allergies, perennial allergic symptoms, allergic asthma, and urticaria.',
     clinicalHighlights: [
       'Relieves nasal symptoms including sneezing, runny nose, and nasal congestion',
       'Improves airway control in allergic rhinitis and bronchial asthma',
@@ -190,7 +190,7 @@ export const PRODUCTS: PharmaProduct[] = [
     accentTextClass: 'text-sky-700',
     accentBgClass: 'bg-sky-50/70',
     indicationSummary:
-      'Powerful control for better breathing — dual-action Formoterol + Budesonide inhalation therapy for appropriate patients with asthma and COPD.',
+      'Powerful control for better breathing with dual-action Formoterol + Budesonide inhalation therapy for appropriate patients with asthma and COPD.',
     clinicalHighlights: [
       'Dual action: Formoterol + Budesonide for optimal airway control',
       'Rapid symptom relief with quick-onset bronchodilation',
@@ -255,7 +255,7 @@ export const PRODUCTS: PharmaProduct[] = [
     accentTextClass: 'text-emerald-700',
     accentBgClass: 'bg-emerald-50/60',
     indicationSummary:
-      'Complete antioxidant & multivitamin support for lungs, eyes, and immunity — supporting antioxidant protection, eye health, general wellness, and chronic respiratory care.',
+      'Complete antioxidant & multivitamin support for lungs, eyes, and immunity, supporting antioxidant protection, eye health, general wellness, and chronic respiratory care.',
     clinicalHighlights: [
       'Lung protection: supports respiratory health with powerful antioxidants',
       'Eye health: supports vision and eye health with Lutein and Lycopene',
@@ -287,7 +287,7 @@ export const PRODUCTS: PharmaProduct[] = [
     accentTextClass: 'text-amber-700',
     accentBgClass: 'bg-amber-50/60',
     indicationSummary:
-      'Dual action for comprehensive upper GI care — indicated for GERD, gastritis, functional dyspepsia, and nausea & vomiting.',
+      'Dual action for comprehensive upper GI care, indicated for GERD, gastritis, functional dyspepsia, and nausea & vomiting.',
     clinicalHighlights: [
       'Effective acid suppression with enteric-coated Rabeprazole 20 mg',
       'Improved gastric motility with sustained-release Domperidone 30 mg',

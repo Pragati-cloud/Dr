@@ -177,8 +177,8 @@ export function AboutMission() {
               AIR PHARMACEUTICALS is an Indian pharmaceutical marketing and wholesale distribution
               company headquartered at Vaishali, Ghaziabad, operating under registered GSTIN
               (23ACPFA0306A1Z8) and Form 20B &amp; 21B wholesale drug licences. We partner with
-              certified manufacturers — Symbiosis Pharmaceuticals Pvt. Ltd. and Legency Remedies
-              Pvt. Ltd. — to ensure reliable supply for distributors, stockists, and institutions.
+              certified manufacturers (Symbiosis Pharmaceuticals Pvt. Ltd. and Legency Remedies
+              Pvt. Ltd.) to ensure reliable supply for distributors, stockists, and institutions.
             </p>
 
             <div className="pt-1">
