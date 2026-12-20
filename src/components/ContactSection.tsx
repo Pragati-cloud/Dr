@@ -16,6 +16,7 @@ import { PARTNERSHIP_CATEGORIES, PRODUCTS } from '../data/pharmaData';
 import { LocationMap } from './LocationMap';
 
 const ENQUIRY_EMAIL = 'pragatimishra729@gmail.com';
+const WEB3FORMS_ACCESS_KEY = '61e602b4-e79c-402f-b94a-543e4844bdfe';
 
 const MARKETING_OFFICE_QUERIES = [
   'Express Green, Sector 1, Vaishali, Ghaziabad, Uttar Pradesh 201010, India',
@@ -147,12 +148,16 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     if (Object.keys(validationErrors).length !== 0) return;
 
     setSubmitting(true);
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
       const timestampIst = getIstTimestamp();
       const formData = new FormData();
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append(
+        'subject',
+        `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization})`
+      );
+      formData.append('from_name', 'AIR Pharmaceuticals Portal');
       formData.append('submitted_at_ist', timestampIst);
       formData.append('name', form.fullName);
       formData.append('firm', form.organization);
@@ -164,28 +169,27 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
       formData.append('city_state', form.cityState || 'Not provided');
       formData.append('product', form.productInterest);
       formData.append('message', form.message);
-      formData.append('_subject', `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization})`);
-      formData.append('_captcha', 'false');
 
-      const response = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
         body: formData,
-        signal: controller.signal,
       });
 
-      const data = (await response.json().catch(() => null)) as { success?: string | boolean } | null;
-      if (!response.ok || (data && (data.success === false || data.success === 'false'))) {
-        throw new Error('Mail relay unavailable');
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.message || 'Submission failed');
       }
       setSubmitted(true);
-    } catch {
-      window.location.href = buildMailtoHref();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Something went wrong.';
       setSubmitError(
-        `Automatic web-form relay is temporarily busy. Your email app has been opened to send directly to ${ENQUIRY_EMAIL}, or click "Open Email App" below.`
+        `${msg} You can also email us directly at ${ENQUIRY_EMAIL} using the link below.`
       );
     } finally {
-      clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
@@ -640,7 +644,7 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                         disabled={submitting}
                         className="px-6 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-[#0B2545] to-sky-700 hover:from-sky-700 hover:to-sky-600 disabled:opacity-60 rounded-md shadow-xs transition-all whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                       >
-                        {submitting ? 'Sending Enquiry...' : 'Submit Business Enquiry'}
+                        {submitting ? 'Sending...' : 'Submit Business Enquiry'}
                       </button>
                     </div>
                   </form>
