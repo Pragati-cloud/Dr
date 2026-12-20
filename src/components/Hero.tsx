@@ -27,8 +27,7 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
       id="top"
       className="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-14"
       style={{
-        background:
-          'linear-gradient(105deg, #F6F9FD 0%, #F3F7FC 48%, #E7EFF9 78%, #E3EBF6 100%)',
+        background: 'linear-gradient(135deg, #f8fbff 0%, #eaf2fb 50%, #f4f8fd 100%)',
       }}
     >
       {/* Subtle decorative radial glow */}
@@ -123,9 +122,9 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
                 alt="AIR Pharmaceuticals Product Portfolio and AIRFORM-B 400 AIRCAPS"
                 style={{
                   maskImage:
-                    'radial-gradient(ellipse 92% 90% at 50% 50%, black 66%, transparent 100%)',
+                    'radial-gradient(ellipse 85% 80% at center, black 60%, transparent 100%)',
                   WebkitMaskImage:
-                    'radial-gradient(ellipse 92% 90% at 50% 50%, black 66%, transparent 100%)',
+                    'radial-gradient(ellipse 85% 80% at center, black 60%, transparent 100%)',
                 }}
                 className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]"
               />
