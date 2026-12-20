@@ -155,7 +155,7 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
       formData.append('access_key', WEB3FORMS_ACCESS_KEY);
       formData.append(
         'subject',
-        `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization})`
+        `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization}) [${timestampIst}]`
       );
       formData.append('from_name', 'AIR Pharmaceuticals Portal');
       formData.append('submitted_at_ist', timestampIst);
