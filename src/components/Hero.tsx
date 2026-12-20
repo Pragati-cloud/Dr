@@ -125,25 +125,31 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
             className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
           >
             <div className="relative w-full max-w-[560px] flex items-center justify-end py-4">
-              {/* Animated AIRFORM-B 400 AIRCAPS Box */}
+              {/* Soft circular atmospheric backdrop like mockup */}
+              <div
+                className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-sky-200/55 via-blue-100/40 to-white/40 border border-white/60"
+                aria-hidden="true"
+              />
+
+              {/* Soft studio ground shadow under box */}
+              <div
+                className="pointer-events-none absolute right-6 bottom-3 w-[68%] h-7 rounded-full bg-slate-900/15 blur-xl"
+                aria-hidden="true"
+              />
+
+              {/* Animated AIRFORM-B 400 AIRCAPS Transparent Cutout Box */}
               <motion.button
                 type="button"
                 onClick={() => onSelectProduct(featuredProduct)}
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative w-[78%] sm:w-[74%] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-2xl"
+                className="relative z-10 w-[76%] sm:w-[72%] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-2xl"
                 aria-label={`Inspect ${featuredProduct.name} specifications`}
               >
                 <img
-                  src="/assets/airform-b-400-hero.jpg"
+                  src="/assets/airform-b-400-cutout.png"
                   alt="AIRFORM-B 400 AIRCAPS Packaging"
-                  style={{
-                    maskImage:
-                      'radial-gradient(ellipse 85% 80% at center, black 60%, transparent 100%)',
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 85% 80% at center, black 60%, transparent 100%)',
-                  }}
-                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="w-full h-auto object-contain drop-shadow-[0_22px_30px_rgba(15,23,42,0.18)] transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </motion.button>
 
