@@ -103,9 +103,26 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     return nextErrors;
   };
 
+  const getIstTimestamp = () => {
+    return (
+      new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      }).format(new Date()) + ' IST'
+    );
+  };
+
   const buildMailtoHref = () => {
+    const timestampIst = getIstTimestamp();
     const subject = `AIR Pharmaceuticals Enquiry - ${form.organization || form.fullName}`;
     const body = [
+      `Submitted At: ${timestampIst}`,
       `Full Name: ${form.fullName}`,
       `Firm / Business Name: ${form.organization}`,
       `Association Category: ${form.role}`,
@@ -134,7 +151,9 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
+      const timestampIst = getIstTimestamp();
       const formData = new FormData();
+      formData.append('submitted_at_ist', timestampIst);
       formData.append('name', form.fullName);
       formData.append('firm', form.organization);
       formData.append('category', form.role);
