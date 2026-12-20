@@ -25,7 +25,11 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-br from-[#F6F9FF] via-[#ECF3FE] to-[#E3EEFD] pt-8 pb-10 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-14"
+      className="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-14"
+      style={{
+        background:
+          'linear-gradient(105deg, #F6F9FD 0%, #F3F7FC 48%, #E7EFF9 78%, #E3EBF6 100%)',
+      }}
     >
       {/* Subtle decorative radial glow */}
       <div
@@ -111,13 +115,19 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
             <button
               type="button"
               onClick={() => onSelectProduct(featuredProduct)}
-              className="relative w-full max-w-[560px] rounded-2xl overflow-hidden cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="relative w-full max-w-[580px] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-2xl"
               aria-label={`Inspect ${featuredProduct.name} specifications`}
             >
               <img
                 src="/assets/hero-right-visual.jpg"
                 alt="AIR Pharmaceuticals Product Portfolio and AIRFORM-B 400 AIRCAPS"
-                className="w-full h-auto object-contain rounded-2xl mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.01]"
+                style={{
+                  maskImage:
+                    'radial-gradient(ellipse 92% 90% at 50% 50%, black 66%, transparent 100%)',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 92% 90% at 50% 50%, black 66%, transparent 100%)',
+                }}
+                className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]"
               />
             </button>
           </motion.div>
