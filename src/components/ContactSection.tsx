@@ -103,6 +103,25 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     return nextErrors;
   };
 
+  const buildMailtoHref = () => {
+    const subject = `AIR Pharmaceuticals Enquiry - ${form.organization || form.fullName}`;
+    const body = [
+      `Full Name: ${form.fullName}`,
+      `Firm / Business Name: ${form.organization}`,
+      `Association Category: ${form.role}`,
+      `Firm GSTIN: ${form.gstin || 'Not provided'}`,
+      `Drug Licence No. (20B/21B): ${form.drugLicence || 'Not provided'}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone}`,
+      `City & State: ${form.cityState || 'Not provided'}`,
+      `Product Interest: ${form.productInterest}`,
+      '',
+      'Enquiry Details:',
+      form.message,
+    ].join('\n');
+    return `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
@@ -111,37 +130,43 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     if (Object.keys(validationErrors).length !== 0) return;
 
     setSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     try {
+      const formData = new FormData();
+      formData.append('name', form.fullName);
+      formData.append('firm', form.organization);
+      formData.append('category', form.role);
+      formData.append('gstin', form.gstin || 'Not provided');
+      formData.append('drug_licence', form.drugLicence || 'Not provided');
+      formData.append('email', form.email);
+      formData.append('phone', form.phone);
+      formData.append('city_state', form.cityState || 'Not provided');
+      formData.append('product', form.productInterest);
+      formData.append('message', form.message);
+      formData.append('_subject', `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization})`);
+      formData.append('_captcha', 'false');
+
       const response = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization})`,
-          _template: 'table',
-          Full_Name: form.fullName,
-          Firm_Name: form.organization,
-          Association_Category: form.role,
-          Firm_GSTIN: form.gstin || 'Not provided',
-          Drug_Licence_No: form.drugLicence || 'Not provided',
-          Email: form.email,
-          Phone: form.phone,
-          City_State: form.cityState || 'Not provided',
-          Product_Interest: form.productInterest,
-          Message: form.message,
-        }),
+        headers: { Accept: 'application/json' },
+        body: formData,
+        signal: controller.signal,
       });
-      if (!response.ok) {
-        throw new Error('Submission failed');
+
+      const data = (await response.json().catch(() => null)) as { success?: string | boolean } | null;
+      if (!response.ok || (data && (data.success === false || data.success === 'false'))) {
+        throw new Error('Mail relay unavailable');
       }
       setSubmitted(true);
     } catch {
+      window.location.href = buildMailtoHref();
       setSubmitError(
-        `Could not send automatically right now. Please email us directly at ${ENQUIRY_EMAIL}.`
+        `Automatic web-form relay is temporarily busy. Your email app has been opened to send directly to ${ENQUIRY_EMAIL}, or click "Open Email App" below.`
       );
     } finally {
+      clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
