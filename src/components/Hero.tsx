@@ -115,7 +115,7 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
               aria-label={`Inspect ${featuredProduct.name} specifications`}
             >
               <img
-                src="/assets/hero-right-visual.webp"
+                src="/assets/hero-right-visual.jpg"
                 alt="AIR Pharmaceuticals Product Portfolio and AIRFORM-B 400 AIRCAPS"
                 className="w-full h-auto object-contain rounded-2xl mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.01]"
               />
