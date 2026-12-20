@@ -117,13 +117,8 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Animated Product Portfolio Card + Uploaded AIRFORM-B 400 Box */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 relative flex items-center justify-center lg:justify-end mt-2 mb-3 sm:my-0"
-          >
+          {/* Right Column: Product Portfolio Card + AIRFORM-B 400 Box (renders immediately on first paint) */}
+          <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end mt-2 mb-3 sm:my-0">
             <div className="relative w-full max-w-[560px] flex items-center justify-end py-2 sm:py-4 min-h-[230px] sm:min-h-0">
               {/* Soft circular atmospheric backdrop like mockup */}
               <div
@@ -149,24 +144,27 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
                 aria-label={`Inspect ${featuredProduct.name} specifications`}
               >
                 <img
-                  src="/assets/airform-b-400-cutout.png"
+                  src="/assets/airform-b-400-cutout.webp"
                   alt="AIRFORM-B 400 AIRCAPS Packaging"
+                  width={640}
+                  height={499}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full h-auto object-contain sm:drop-shadow-[0_20px_28px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </button>
 
-              {/* Floating Tilted Product Portfolio Card (no backdrop-blur or infinite GPU loop on mobile) */}
-              <motion.div
-                initial={{ opacity: 0, x: -12, rotate: -3 }}
-                animate={{ opacity: 1, x: 0, rotate: -3 }}
-                transition={{ duration: 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 sm:left-2 z-20 w-[158px] sm:w-[235px] bg-white border border-slate-200/90 rounded-xl sm:rounded-2xl shadow-[0_16px_36px_rgba(15,23,42,0.12)] p-2.5 sm:p-4"
+              {/* Floating Tilted Product Portfolio Card (no opacity:0 hydration delay) */}
+              <div
+                className="absolute left-0 sm:left-2 z-20 w-[158px] sm:w-[235px] -rotate-3 bg-white border border-slate-200/90 rounded-xl sm:rounded-2xl shadow-[0_16px_36px_rgba(15,23,42,0.12)] p-2.5 sm:p-4"
               >
                 <div className="flex items-center justify-between mb-1.5 sm:mb-2.5">
                   <div className="flex items-center gap-1.5">
                     <img
                       src="/assets/aistudio/image_2a97cf98.webp"
                       alt="AIR"
+                      loading="eager"
                       className="h-3.5 sm:h-5 w-auto object-contain mix-blend-multiply"
                     />
                   </div>
@@ -184,17 +182,13 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
                 </div>
 
                 <div className="space-y-1 sm:space-y-1.5">
-                  {PORTFOLIO_PILLS.map((pill, idx) => {
+                  {PORTFOLIO_PILLS.map((pill) => {
                     const Icon = pill.icon;
                     return (
-                      <motion.a
+                      <a
                         key={pill.label}
                         href="#portfolio"
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.3, delay: 0.22 + idx * 0.06 }}
-                        whileHover={{ x: 3 }}
-                        className="flex items-center gap-1.5 sm:gap-2.5 px-1.5 py-1 sm:px-2.5 sm:py-2 rounded-lg sm:rounded-xl border border-slate-100 bg-slate-50/75 hover:bg-blue-50/70 hover:border-blue-200 transition-colors text-[9.5px] sm:text-xs font-semibold text-slate-700"
+                        className="flex items-center gap-1.5 sm:gap-2.5 px-1.5 py-1 sm:px-2.5 sm:py-2 rounded-lg sm:rounded-xl border border-slate-100 bg-slate-50/75 hover:bg-blue-50/70 hover:border-blue-200 hover:translate-x-0.5 transition-all text-[9.5px] sm:text-xs font-semibold text-slate-700"
                       >
                         <span
                           className={`w-4 h-4 sm:w-6 sm:h-6 rounded-md sm:rounded-lg flex items-center justify-center shrink-0 ${pill.color}`}
@@ -202,13 +196,13 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
                           <Icon className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
                         </span>
                         <span className="truncate">{pill.label}</span>
-                      </motion.a>
+                      </a>
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Full-Width White Company Credibility Strip */}

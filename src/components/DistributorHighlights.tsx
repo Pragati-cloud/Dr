@@ -92,7 +92,7 @@ export function DistributorHighlights() {
           {/* Left Photo */}
           <div className="lg:col-span-4 relative min-h-[200px] sm:min-h-[220px] bg-slate-100">
             <img
-              src="/assets/manufacturing-lab.jpg"
+              src="/assets/manufacturing-lab.webp"
               alt="Pharmaceutical manufacturing and quality control laboratory"
               className="w-full h-full object-cover"
             />

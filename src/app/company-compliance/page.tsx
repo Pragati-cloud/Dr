@@ -87,7 +87,7 @@ export default function CompanyCompliancePage() {
               <div className="lg:col-span-6 relative">
                 <div className="relative rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(15,23,42,0.08)]">
                   <img
-                    src="/assets/compliance-facility.jpg"
+                    src="/assets/compliance-facility.webp"
                     alt="Modern Pharmaceutical Corporate and Manufacturing Facility"
                     style={{
                       maskImage:
