@@ -2,7 +2,7 @@
 
 import { ArrowRight, ArrowUpRight, Check, FileText, HeartPulse, LayoutGrid, Microscope, Pill, Search, ShieldCheck, Table, Wind } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { PRODUCTS, type PharmaProduct, type TherapeuticFilter } from '../data/pharmaData';
 import { PackIllustration } from './PackIllustration';
 
@@ -80,6 +80,13 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const scrollToResults = () => {
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -117,6 +124,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
               onClick={() => {
                 setFilter('all');
                 setSearchQuery('');
+                scrollToResults();
               }}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0052CC] hover:text-[#0041A3] transition-colors cursor-pointer"
             >
@@ -136,7 +144,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
         </div>
 
         {/* 5 Pastel Therapeutic Category Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-7 sm:mb-9">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-6 sm:mb-9">
           {CATEGORY_CARDS.map((card) => {
             const Icon = card.icon;
             const isSelected =
@@ -149,13 +157,14 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                 onClick={() => {
                   setFilter(card.filter);
                   setSearchQuery(card.query ?? '');
+                  scrollToResults();
                 }}
-                className={`rounded-2xl border p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2.5 transition-all cursor-pointer ${card.bgClass} ${
+                className={`rounded-xl sm:rounded-2xl border px-3 py-2.5 sm:p-5 flex flex-row sm:flex-col items-center justify-start sm:justify-center text-left sm:text-center gap-2 sm:gap-2.5 transition-all cursor-pointer ${card.bgClass} ${
                   isSelected ? 'ring-2 ring-[#0052CC] shadow-sm' : 'shadow-2xs'
                 }`}
               >
-                <Icon className={`w-7 h-7 stroke-[1.75] ${card.iconClass}`} />
-                <span className="font-display text-xs sm:text-sm font-bold text-[#0F172A]">
+                <Icon className={`w-4 h-4 sm:w-7 sm:h-7 stroke-[1.75] shrink-0 ${card.iconClass}`} />
+                <span className="font-display text-xs sm:text-sm font-bold text-[#0F172A] leading-tight">
                   {card.label}
                 </span>
               </button>
@@ -163,7 +172,10 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
           })}
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 pb-4 mb-5 sm:pb-6 sm:mb-8 border-b border-slate-200">
+        <div
+          ref={resultsRef}
+          className="scroll-mt-20 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 pb-4 mb-5 sm:pb-6 sm:mb-8 border-b border-slate-200"
+        >
           <div
             className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start max-w-full"
             role="group"

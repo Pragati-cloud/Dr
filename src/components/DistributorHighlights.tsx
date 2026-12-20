@@ -68,14 +68,16 @@ export function DistributorHighlights() {
               return (
                 <div
                   key={card.title}
-                  className={`rounded-2xl border p-5 transition-shadow hover:shadow-md ${card.bgClass}`}
+                  className={`rounded-2xl border p-4 sm:p-5 transition-shadow hover:shadow-md ${card.bgClass}`}
                 >
-                  <div className={`mb-3.5 ${card.iconClass}`}>
-                    <Icon className="w-7 h-7 stroke-[1.75]" />
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <div className={`shrink-0 ${card.iconClass}`}>
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.75]" />
+                    </div>
+                    <h3 className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
+                      {card.title}
+                    </h3>
                   </div>
-                  <h3 className="font-display text-base font-bold text-[#0F172A] mb-1.5">
-                    {card.title}
-                  </h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                     {card.description}
                   </p>

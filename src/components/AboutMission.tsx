@@ -102,19 +102,21 @@ export function AboutMission() {
                   aria-hidden="true"
                 />
                 <div className="relative">
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className={`w-10 h-10 rounded-xl border flex items-center justify-center ${style.iconBox}`}
-                    >
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between gap-3 mb-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${style.iconBox}`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="font-display text-base sm:text-lg font-bold text-[#0F172A] truncate">
+                        {pillar.title}
+                      </h3>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-slate-400 tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-slate-400 tabular-nums shrink-0">
                       0{index + 1}
                     </span>
                   </div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#0F172A] mb-1.5">
-                    {pillar.title}
-                  </h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                     {pillar.detail}
                   </p>
