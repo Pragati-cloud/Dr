@@ -5,20 +5,26 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 interface NavbarProps {
-  onPartnerInquiry: () => void;
+  onPartnerInquiry?: () => void;
+  activeHref?: string;
+  showBrochureButton?: boolean;
 }
 
 const NAV_LINKS = [
-  { label: 'Home', href: '/#top', active: true },
-  { label: 'About Us', href: '/#about', active: false },
-  { label: 'Products', href: '/#portfolio', active: false },
-  { label: 'Manufacturing', href: '/#partners', active: false },
-  { label: 'Distributors', href: '/#distribution', active: false },
-  { label: 'Compliance', href: '/company-compliance', active: false },
-  { label: 'Contact', href: '/#contact', active: false },
+  { label: 'Home', href: '/#top' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Products', href: '/#portfolio' },
+  { label: 'Manufacturing', href: '/#partners' },
+  { label: 'Distributors', href: '/#distribution' },
+  { label: 'Compliance', href: '/company-compliance' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
-export function Navbar({ onPartnerInquiry }: NavbarProps) {
+export function Navbar({
+  onPartnerInquiry,
+  activeHref = '/#top',
+  showBrochureButton = false,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -42,29 +48,51 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
           className="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-slate-700"
           aria-label="Primary navigation"
         >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
-                link.active
-                  ? 'text-[#0052CC] font-semibold border-[#0052CC]'
-                  : 'text-slate-700 hover:text-[#0052CC] border-transparent'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = link.href === activeHref;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
+                  isActive
+                    ? 'text-[#0052CC] font-semibold border-[#0052CC]'
+                    : 'text-slate-700 hover:text-[#0052CC] border-transparent'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onPartnerInquiry}
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-[13px] font-semibold text-white bg-[#0052CC] hover:bg-[#0041A3] rounded-full shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-          >
-            <span>Become a Distributor</span>
-          </button>
+          {showBrochureButton && (
+            <a
+              href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[13px] font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            >
+              Brochure PDF
+            </a>
+          )}
+          {onPartnerInquiry ? (
+            <button
+              type="button"
+              onClick={onPartnerInquiry}
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-[13px] font-semibold text-white bg-[#0052CC] hover:bg-[#0041A3] rounded-full shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              <span>Become a Distributor</span>
+            </button>
+          ) : (
+            <Link
+              href="/#contact"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-[13px] font-semibold text-white bg-[#0052CC] hover:bg-[#0041A3] rounded-full shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              <span>Become a Distributor</span>
+            </Link>
+          )}
 
           <button
             type="button"
@@ -81,32 +109,45 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
           <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`px-3 py-2.5 text-sm font-medium rounded-lg ${
-                  link.active
-                    ? 'text-[#0277BD] bg-sky-50 font-semibold'
-                    : 'text-slate-700 hover:text-[#064E7B] hover:bg-slate-50'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = link.href === activeHref;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-3 py-2.5 text-sm font-medium rounded-lg ${
+                    isActive
+                      ? 'text-[#0052CC] bg-sky-50 font-semibold'
+                      : 'text-slate-700 hover:text-[#064E7B] hover:bg-slate-50'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="pt-2 border-t border-slate-100">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onPartnerInquiry();
-              }}
-              className="w-full px-4 py-2.5 text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full transition-colors min-h-[44px]"
-            >
-              Become a Distributor
-            </button>
+            {onPartnerInquiry ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onPartnerInquiry();
+                }}
+                className="w-full px-4 py-2.5 text-sm font-semibold text-white bg-[#0052CC] hover:bg-[#0041A3] rounded-full transition-colors min-h-[44px]"
+              >
+                Become a Distributor
+              </button>
+            ) : (
+              <Link
+                href="/#contact"
+                onClick={() => setMobileOpen(false)}
+                className="block text-center w-full px-4 py-2.5 text-sm font-semibold text-white bg-[#0052CC] hover:bg-[#0041A3] rounded-full transition-colors min-h-[44px]"
+              >
+                Become a Distributor
+              </Link>
+            )}
           </div>
         </div>
       )}

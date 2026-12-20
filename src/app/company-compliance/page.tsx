@@ -1,22 +1,23 @@
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
-  Building2,
   CheckCircle2,
   Factory,
   FileBadge,
   FileText,
+  Handshake,
+  Home,
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ComplianceMatrix } from '@/components/ComplianceMatrix';
 import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
 import {
   COMPANY_CREDENTIALS,
   MANUFACTURING_PARTNERS,
-  PRODUCTS,
 } from '@/data/pharmaData';
 
 export const metadata: Metadata = {
@@ -27,142 +28,152 @@ export const metadata: Metadata = {
 
 export default function CompanyCompliancePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F8FC] text-slate-900">
-      {/* Compact Compliance Top Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B2545] hover:text-sky-700 transition-colors shrink-0"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Portal</span>
-            </Link>
-            <span className="hidden sm:inline text-slate-300" aria-hidden="true">|</span>
-            <span className="hidden sm:inline text-xs font-semibold text-sky-700 truncate">
-              Company Profile &amp; Regulatory Credentials
-            </span>
-          </div>
+    <div className="min-h-screen flex flex-col bg-[#F7FAFF] text-slate-900">
+      <Navbar activeHref="/company-compliance" showBrochureButton />
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0B2545] bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-full transition-colors"
+      <main className="flex-1">
+        {/* Light Icy-Blue Compliance Hero */}
+        <section
+          className="relative overflow-hidden border-b border-slate-200/70"
+          style={{
+            background: 'linear-gradient(135deg, #f8fbff 0%, #eaf2fb 50%, #f4f8fd 100%)',
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-6 sm:pb-10">
+            {/* Breadcrumb */}
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-slate-500 mb-5"
             >
-              <FileText className="w-3.5 h-3.5 text-sky-700" />
-              <span>Brochure PDF</span>
-            </a>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full shadow-xs transition-colors"
-            >
-              <span>Become a Distributor</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 py-10 sm:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-          {/* Page Header */}
-          <div className="bg-gradient-to-br from-[#0B2545] via-[#0E325C] to-[#064E7B] text-white rounded-2xl p-6 sm:p-10 shadow-md">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-200 mb-4">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>B2B Verification &amp; Traceability</span>
-            </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight mb-3">
-              Company Profile &amp; Regulatory Credentials
-            </h1>
-            <p className="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
-              Transparent business registration, wholesale drug licensing, and manufacturing
-              partner traceability for authorized distributors, stockists, wholesalers, and
-              hospital procurement teams.
-            </p>
-          </div>
-
-          {/* AIR Pharmaceuticals Registration & Wholesale Drug Licences */}
-          <section aria-labelledby="air-credentials-heading" className="space-y-4">
-            <div>
-              <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-1">
-                Marketing &amp; Distribution Entity
-              </p>
-              <h2
-                id="air-credentials-heading"
-                className="font-display text-xl sm:text-2xl font-bold text-[#0B2545]"
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 hover:text-[#0052CC] transition-colors"
               >
-                {COMPANY_CREDENTIALS.legalName} — Business &amp; Wholesale Credentials
-              </h2>
-            </div>
+                <Home className="w-3.5 h-3.5" />
+                <span className="sr-only">Home</span>
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-600">Compliance</span>
+              <span aria-hidden="true">/</span>
+              <span className="font-semibold text-[#0F172A] truncate">
+                Company Profile &amp; Regulatory Credentials
+              </span>
+            </nav>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs">
-                <div className="flex items-center gap-2.5 text-sky-700 mb-3">
-                  <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center">
-                    <FileBadge className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-wide">
-                    GST Registration
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-6 space-y-3.5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-2xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0052CC]" />
+                  <span className="text-xs font-semibold text-slate-700">
+                    B2B Verification &amp; Traceability
                   </span>
                 </div>
-                <div className="text-xs text-slate-500 mb-1">GST Identification Number (GSTIN)</div>
-                <div className="font-mono text-lg font-bold text-[#0B2545] tracking-wide">
-                  {COMPANY_CREDENTIALS.gstin}
+
+                <h1
+                  className="font-display font-bold tracking-tight text-[#0F172A] leading-[1.08]"
+                  style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}
+                >
+                  Company Profile &amp;{' '}
+                  <span className="text-[#0052CC]">Regulatory Credentials</span>
+                </h1>
+
+                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                  Transparent business registration, wholesale drug licensing, and manufacturing
+                  partner traceability for our authorized distributors, stockists, wholesalers,
+                  and hospital procurement teams.
+                </p>
+              </div>
+
+              <div className="lg:col-span-6 relative">
+                <div className="relative rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(15,23,42,0.08)]">
+                  <img
+                    src="/assets/compliance-facility.jpg"
+                    alt="Modern Pharmaceutical Corporate and Manufacturing Facility"
+                    style={{
+                      maskImage:
+                        'radial-gradient(ellipse 92% 90% at 55% 50%, black 65%, transparent 100%)',
+                      WebkitMaskImage:
+                        'radial-gradient(ellipse 92% 90% at 55% 50%, black 65%, transparent 100%)',
+                    }}
+                    className="w-full h-52 sm:h-64 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 4 Pastel Credential Cards */}
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+              <div className="rounded-2xl bg-[#EFF6FF] border border-blue-100 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-white border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                  <FileBadge className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#0F172A]">GST Registration</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">
+                    GST Identification Number (GSTIN)
+                  </div>
+                  <div className="font-mono text-sm sm:text-[15px] font-bold text-[#0F172A] mt-1 tracking-wide">
+                    {COMPANY_CREDENTIALS.gstin}
+                  </div>
                 </div>
               </div>
 
-              {COMPANY_CREDENTIALS.drugLicences.map((lic) => (
-                <div
-                  key={lic.number}
-                  className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs"
-                >
-                  <div className="flex items-center gap-2.5 text-sky-700 mb-3">
-                    <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <span className="text-xs font-semibold uppercase tracking-wide">
-                      Wholesale Drug Licence
-                    </span>
-                  </div>
-                  <div className="text-xs text-slate-500 mb-1">{lic.label}</div>
-                  <div className="font-mono text-lg font-bold text-[#0B2545] tracking-wide">
-                    {lic.number}
+              <div className="rounded-2xl bg-[#F5F3FF] border border-violet-100 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-white border border-violet-100 flex items-center justify-center text-violet-700 shrink-0">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#0F172A]">Wholesale Drug Licence</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">(Form 20B)</div>
+                  <div className="font-mono text-sm sm:text-[15px] font-bold text-[#0F172A] mt-1 tracking-wide">
+                    {COMPANY_CREDENTIALS.drugLicences[0].number}
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                    Marketing Office
+              <div className="rounded-2xl bg-[#FFF1F2] border border-rose-100 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-white border border-rose-100 flex items-center justify-center text-rose-600 shrink-0">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#0F172A]">Wholesale Drug Licence</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">(Form 21B)</div>
+                  <div className="font-mono text-sm sm:text-[15px] font-bold text-[#0F172A] mt-1 tracking-wide">
+                    {COMPANY_CREDENTIALS.drugLicences[1].number}
                   </div>
-                  <div className="text-sm font-medium text-[#0B2545] mt-0.5">
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-[#ECFDF5] border border-emerald-100 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-white border border-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#0F172A]">Marketing Office</div>
+                  <div className="text-[11.5px] text-slate-600 mt-1 leading-snug">
                     {COMPANY_CREDENTIALS.marketingOffice}
                   </div>
                 </div>
               </div>
-              <p className="text-xs text-slate-600 sm:max-w-md bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5">
-                <span className="font-semibold text-[#0B2545]">Regulatory Distinction:</span>{' '}
-                {COMPANY_CREDENTIALS.regulatoryNote}
-              </p>
             </div>
-          </section>
 
-          {/* Manufacturing Partners (Separate Legal Entities) */}
+            <p className="mt-3.5 text-[11.5px] text-slate-500">
+              <span className="font-semibold text-slate-700">Regulatory Distinction:</span>{' '}
+              {COMPANY_CREDENTIALS.regulatoryNote}
+            </p>
+          </div>
+        </section>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10 sm:space-y-12">
+          {/* Verified Manufacturing Partnerships */}
           <section aria-labelledby="manufacturing-partners-heading" className="space-y-5">
             <div>
-              <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-1">
-                Separate Licensed Manufacturing Entities
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0052CC] mb-1">
+                Licensed Manufacturing Entities
               </p>
               <h2
                 id="manufacturing-partners-heading"
-                className="font-display text-xl sm:text-2xl font-bold text-[#0B2545]"
+                className="font-display text-xl sm:text-2xl font-bold text-[#0F172A]"
               >
                 Verified Manufacturing Partnerships
               </h2>
@@ -172,162 +183,106 @@ export default function CompanyCompliancePage() {
               {MANUFACTURING_PARTNERS.map((partner) => (
                 <div
                   key={partner.id}
-                  className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs flex flex-col"
+                  className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4"
                 >
-                  <div className="h-1.5 w-full bg-gradient-to-r from-[#0B2545] to-sky-600" />
-                  <div className="p-5 sm:p-6 space-y-4 flex-1">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="inline-block text-[11px] font-semibold text-sky-700 uppercase tracking-wider mb-1">
-                          {partner.unitLabel}
-                        </span>
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#0B2545]">
-                          {partner.name}
-                        </h3>
-                        {partner.shortName !== partner.name && (
-                          <p className="text-xs font-medium text-slate-500 mt-0.5">
-                            {partner.shortName}
-                            {partner.established ? ` · Est. ${partner.established}` : ''}
-                          </p>
-                        )}
-                      </div>
-                      <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-700 shrink-0">
-                        <Factory className="w-5 h-5" />
-                      </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="inline-flex px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[11px] font-semibold text-[#0052CC] mb-2">
+                        {partner.unitLabel}
+                      </span>
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
+                        {partner.name}
+                      </h3>
+                      {partner.shortName !== partner.name && (
+                        <p className="text-xs font-medium text-slate-500 mt-0.5">
+                          {partner.shortName}
+                          {partner.established ? ` · Est. ${partner.established}` : ''}
+                        </p>
+                      )}
                     </div>
-
-                    <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3">
-                      <Building2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
-                      <span>{partner.address}</span>
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                      <Factory className="w-5 h-5" />
                     </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {partner.certifications.map((cert) => (
-                        <span
-                          key={cert}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800"
-                        >
-                          <Award className="w-3 h-3" />
-                          <span>{cert}</span>
-                        </span>
-                      ))}
-                    </div>
-
-                    <ul className="space-y-2 pt-1">
-                      {partner.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {partner.groupUnits && (
-                      <div className="pt-3 border-t border-slate-200">
-                        <h4 className="text-xs font-semibold text-[#0B2545] uppercase tracking-wide mb-2.5">
-                          Symbiosis Group Manufacturing Units (Group Overview)
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {partner.groupUnits.map((unit) => (
-                            <div
-                              key={unit.name}
-                              className="bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2 text-xs"
-                            >
-                              <div className="font-semibold text-[#0B2545]">{unit.name}</div>
-                              <div className="text-slate-500 mt-0.5">{unit.location}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
                   </div>
+
+                  <div className="flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                    <MapPin className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
+                    <span>{partner.address}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {partner.certifications.map((cert) => (
+                      <span
+                        key={cert}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800"
+                      >
+                        <Award className="w-3 h-3 text-emerald-600" />
+                        <span>{cert}</span>
+                      </span>
+                    ))}
+                  </div>
+
+                  <ul className="space-y-2 pt-1">
+                    {partner.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {partner.groupUnits && (
+                    <div className="pt-3 border-t border-slate-200">
+                      <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2.5">
+                        Symbiosis Group Manufacturing Units (Group Overview)
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {partner.groupUnits.map((unit) => (
+                          <div
+                            key={unit.name}
+                            className="bg-slate-50/80 border border-slate-200/80 rounded-lg px-3 py-2 text-xs"
+                          >
+                            <div className="font-semibold text-[#0F172A]">{unit.name}</div>
+                            <div className="text-slate-500 mt-0.5">{unit.location}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Product-Wise Traceability Table */}
-          <section aria-labelledby="product-traceability-heading" className="space-y-4">
-            <div>
-              <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-1">
-                Product Traceability
-              </p>
-              <h2
-                id="product-traceability-heading"
-                className="font-display text-xl sm:text-2xl font-bold text-[#0B2545]"
-              >
-                Portfolio Marketing &amp; Manufacturing Matrix
-              </h2>
-            </div>
+          {/* Searchable Portfolio Matrix */}
+          <ComplianceMatrix />
 
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
-                      <th className="py-3.5 px-4">Brand</th>
-                      <th className="py-3.5 px-4">Composition</th>
-                      <th className="py-3.5 px-4">Dosage Form &amp; Pack</th>
-                      <th className="py-3.5 px-4">Marketing Company</th>
-                      <th className="py-3.5 px-4">Manufacturing Partner</th>
-                      <th className="py-3.5 px-4">Quality Standard</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
-                    {PRODUCTS.map((product) => (
-                      <tr key={product.id} className="hover:bg-sky-50/40 transition-colors">
-                        <td className="py-3.5 px-4 font-display font-bold text-[#0B2545] whitespace-nowrap">
-                          {product.name}
-                        </td>
-                        <td className="py-3.5 px-4 text-slate-700 max-w-xs">
-                          {product.composition}
-                        </td>
-                        <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
-                          <div>{product.dosageForm}</div>
-                          <div className="font-mono text-xs text-slate-500 mt-0.5">
-                            {product.packSize}
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-4 font-medium text-[#0B2545] whitespace-nowrap">
-                          {product.marketingCompany}
-                        </td>
-                        <td className="py-3.5 px-4 text-slate-700">
-                          <div className="font-medium text-[#0B2545]">
-                            {product.manufacturerName}
-                          </div>
-                          <div className="text-xs text-slate-500">{product.manufacturerAddress}</div>
-                        </td>
-                        <td className="py-3.5 px-4 text-emerald-800 font-medium">
-                          {product.qualityStandard}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+          {/* Royal Blue Gradient Bottom CTA Banner */}
+          <div className="rounded-2xl bg-gradient-to-r from-[#0047B3] via-[#0052CC] to-[#0277BD] text-white px-6 py-7 sm:px-10 sm:py-8 shadow-[0_14px_36px_rgba(0,82,204,0.22)] flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-white/15 border border-white/20 items-center justify-center shrink-0">
+                <Handshake className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h3 className="font-display text-lg sm:text-2xl font-bold tracking-tight">
+                  Ready to Onboard as an Authorized Distributor or Stockist?
+                </h3>
+                <p className="text-xs sm:text-sm text-blue-100 mt-1">
+                  Submit your firm&apos;s GSTIN, drug licence details, and territory enquiry to
+                  receive commercial terms and product quotations.
+                </p>
               </div>
             </div>
-          </section>
 
-          {/* Bottom Distributor CTA */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
-            <div>
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#0B2545]">
-                Ready to Onboard as an Authorized Distributor or Stockist?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Submit your firm&apos;s GSTIN, drug licence details, and territory enquiry to
-                receive commercial terms and product quotations.
-              </p>
-            </div>
             <Link
               href="/#contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full shadow-sm transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#0F172A] bg-white hover:bg-blue-50 rounded-full shadow-sm transition-colors whitespace-nowrap shrink-0"
             >
               <span>Apply for Distribution</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-[#0052CC]" />
             </Link>
           </div>
         </div>
