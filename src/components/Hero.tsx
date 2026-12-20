@@ -7,13 +7,8 @@ import {
   Factory,
   FileBadge,
   FileText,
-  HeartPulse,
   Link2,
-  Microscope,
-  Pill,
-  Search,
   ShieldCheck,
-  Wind,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
@@ -23,14 +18,6 @@ interface HeroProps {
   onSelectProduct: (product: PharmaProduct) => void;
   onPartnerInquiry: () => void;
 }
-
-const HERO_CATEGORIES = [
-  { label: 'Respiratory Care', icon: Wind, color: 'text-sky-600 bg-sky-50' },
-  { label: 'Anti-Infective Care', icon: Microscope, color: 'text-indigo-600 bg-indigo-50' },
-  { label: 'Allergy & Airway', icon: ShieldCheck, color: 'text-rose-600 bg-rose-50' },
-  { label: 'Gastro Care', icon: Pill, color: 'text-amber-600 bg-amber-50' },
-  { label: 'Immunity & Nutrition', icon: HeartPulse, color: 'text-emerald-600 bg-emerald-50' },
-];
 
 export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
   const featuredProduct = PRODUCTS[3]; // AIRFORM-B 400 AIRCAPS
@@ -114,83 +101,25 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Floating Portfolio Card + Featured Pack */}
+          {/* Right Column: Exact Uploaded Visual */}
           <motion.div
             initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[540px] min-h-[300px] sm:min-h-[340px] flex items-center justify-center">
-              {/* Soft backdrop circle */}
-              <div
-                className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-sky-200/50 to-blue-100/40 -z-0"
-                aria-hidden="true"
+            <button
+              type="button"
+              onClick={() => onSelectProduct(featuredProduct)}
+              className="relative w-full max-w-[560px] rounded-2xl overflow-hidden cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              aria-label={`Inspect ${featuredProduct.name} specifications`}
+            >
+              <img
+                src="/assets/hero-right-visual.jpg"
+                alt="AIR Pharmaceuticals Product Portfolio and AIRFORM-B 400 AIRCAPS"
+                className="w-full h-auto object-contain rounded-2xl mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.01]"
               />
-
-              {/* Tilted Product Portfolio UI Card */}
-              <div className="relative z-20 -mr-6 sm:-mr-10 -rotate-3 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-[0_18px_40px_rgba(15,23,42,0.12)] p-3.5 sm:p-4 w-[210px] sm:w-[240px]">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="font-display text-sm font-bold text-[#0052CC]">
-                    AIR <span className="text-[10px] font-medium text-slate-500">Portfolio</span>
-                  </span>
-                  <a
-                    href="#portfolio"
-                    aria-label="Search product portfolio"
-                    className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-[#0052CC]"
-                  >
-                    <Search className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-                <div className="text-[11px] font-semibold text-[#0F172A] mb-2">
-                  Product Portfolio
-                </div>
-                <div className="space-y-1.5">
-                  {HERO_CATEGORIES.map((cat) => {
-                    const Icon = cat.icon;
-                    return (
-                      <a
-                        key={cat.label}
-                        href="#portfolio"
-                        className="flex items-center gap-2 px-2 py-1.5 rounded-lg border border-slate-100 bg-slate-50/70 hover:bg-sky-50/70 hover:border-sky-200 transition-colors text-[11px] font-medium text-slate-700"
-                      >
-                        <span
-                          className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${cat.color}`}
-                        >
-                          <Icon className="w-3 h-3" />
-                        </span>
-                        <span className="truncate">{cat.label}</span>
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Featured Product Box Card */}
-              <button
-                type="button"
-                onClick={() => onSelectProduct(featuredProduct)}
-                className="relative z-10 bg-white border border-slate-200/90 rounded-2xl shadow-[0_18px_40px_rgba(15,23,42,0.1)] p-3 sm:p-4 w-[210px] sm:w-[250px] text-left group cursor-pointer hover:border-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                aria-label={`Inspect ${featuredProduct.name} specifications`}
-              >
-                <div className="aspect-[4/3] w-full rounded-xl bg-gradient-to-b from-sky-50/70 to-white flex items-center justify-center overflow-hidden mb-2.5 p-2">
-                  <img
-                    src={featuredProduct.productPhoto}
-                    alt={`${featuredProduct.name} packaging`}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#0052CC]">
-                  Featured Formulation
-                </div>
-                <div className="font-display text-sm font-bold text-[#0F172A] truncate">
-                  {featuredProduct.name}
-                </div>
-                <div className="text-[11px] text-slate-500 truncate mt-0.5">
-                  {featuredProduct.packSize} · DPI
-                </div>
-              </button>
-            </div>
+            </button>
           </motion.div>
         </div>
 
