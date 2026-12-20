@@ -10,11 +10,11 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Home', href: '/#top', active: true },
+  { label: 'About Us', href: '/#about', active: false },
   { label: 'Products', href: '/#portfolio', active: false },
   { label: 'Manufacturing', href: '/#partners', active: false },
-  { label: 'Distribution', href: '/#distribution', active: false },
+  { label: 'Distributors', href: '/#distribution', active: false },
   { label: 'Compliance', href: '/company-compliance', active: false },
-  { label: 'About Us', href: '/#about', active: false },
   { label: 'Contact', href: '/#contact', active: false },
 ];
 
@@ -22,34 +22,34 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 pointer-events-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-4 sm:gap-8">
-        <a
-          href="#top"
-          className="pointer-events-auto inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(11,37,69,0.06)] px-3.5 py-1.5 sm:px-4 sm:py-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <Link
+          href="/#top"
+          className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
           aria-label="AIR PHARMACEUTICALS Home"
         >
-          <span className="aspect-[1.95/1] h-8 sm:h-10 overflow-hidden block">
+          <span className="aspect-[1.95/1] h-9 sm:h-11 overflow-hidden block">
             <img
               src="/assets/aistudio/image_2a97cf98.webp"
-              alt="AIR PHARMACEUTICALS | Breathing Life into Healing"
+              alt="AIR PHARMACEUTICALS"
               className="w-full h-full object-cover object-[50%_51%] mix-blend-multiply"
             />
           </span>
-        </a>
+        </Link>
 
         <nav
-          className="pointer-events-auto hidden md:flex items-center gap-6 lg:gap-8 rounded-full bg-white/92 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(11,37,69,0.06)] px-7 py-2.5 text-sm font-medium text-slate-700"
+          className="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-slate-700"
           aria-label="Primary navigation"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`py-0.5 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded ${
+              className={`py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
                 link.active
-                  ? 'text-[#0277BD] font-semibold'
-                  : 'text-slate-700 hover:text-[#0277BD]'
+                  ? 'text-[#0052CC] font-semibold border-[#0052CC]'
+                  : 'text-slate-700 hover:text-[#0052CC] border-transparent'
               }`}
             >
               {link.label}
@@ -57,19 +57,19 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="pointer-events-auto flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onPartnerInquiry}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full shadow-[0_4px_16px_rgba(6,78,123,0.22)] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-[13px] font-semibold text-white bg-[#0052CC] hover:bg-[#0041A3] rounded-full shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            Become a Distributor
+            <span>Become a Distributor</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-white/90 shadow-sm text-slate-700 hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -79,7 +79,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="pointer-events-auto md:hidden mx-4 rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xl px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
           <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
               <Link

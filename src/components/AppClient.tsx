@@ -7,6 +7,8 @@ import { PARTNERSHIP_CATEGORIES, type PharmaProduct } from '../data/pharmaData';
 import { AboutMission } from './AboutMission';
 import { BrochureGallery } from './BrochureGallery';
 import { ContactSection } from './ContactSection';
+import { DistributionCta } from './DistributionCta';
+import { DistributorHighlights } from './DistributorHighlights';
 import { Footer } from './Footer';
 import { Hero } from './Hero';
 import { MapsKeyProvider } from './MapsKeyContext';
@@ -14,7 +16,6 @@ import { Navbar } from './Navbar';
 import { PartnersAndManufacturing } from './PartnersAndManufacturing';
 import { ProductModal } from './ProductModal';
 import { ProductPortfolio } from './ProductPortfolio';
-import { TherapeuticAndWhy } from './TherapeuticAndWhy';
 
 interface AppClientProps {
   mapsApiKey: string;
@@ -131,8 +132,12 @@ export function AppClient({ mapsApiKey }: AppClientProps) {
               onSelectProduct={setSelectedProduct}
               onPartnerInquiry={handlePartnerInquiry}
             />
+            <DistributorHighlights />
             <ProductPortfolio onSelectProduct={setSelectedProduct} />
-            <TherapeuticAndWhy />
+            <DistributionCta
+              onPartnerInquiry={handlePartnerInquiry}
+              onSelectProduct={setSelectedProduct}
+            />
             <PartnersAndManufacturing onSelectPartnershipType={handleSelectPartnershipType} />
             <AboutMission />
             <BrochureGallery />
