@@ -50,14 +50,16 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-sky-700 mb-1.5 sm:mb-2">Our Product Portfolio</p>
+            <p className="text-xs font-semibold text-sky-700 mb-1.5 sm:mb-2">
+              B2B Commercial Portfolio
+            </p>
             <h2 className="font-display text-xl sm:text-3xl font-bold tracking-tight text-[#0B2545] mb-2 sm:mb-3">
-              Specialised Respiratory &amp; Allied Pharmaceutical Formulations
+              Distributor &amp; Institutional Product Portfolio
             </h2>
             <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-              Detailed compositions, approved indications, dosage information, and product
-              specifications are provided in the official product catalogue. Click any formulation
-              to inspect its official brochure sheet and clinical profile.
+              Review pack sizes, dosage forms, packaging specifications, and verified
+              manufacturing partner details. Click any formulation to inspect traceability and
+              request bulk or distributor pricing.
             </p>
           </div>
 
@@ -231,10 +233,14 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                       </p>
                     </button>
 
-                    {/* 5. Therapeutic category (desktop/tablet) */}
-                    <p className="hidden md:block text-[11.5px] text-slate-600 leading-snug line-clamp-1 mb-2.5">
-                      <span className="font-semibold text-slate-700">Therapeutic Category:</span>{' '}
+                    {/* 5. Therapeutic category & Manufacturer (desktop/tablet) */}
+                    <p className="hidden md:block text-[11.5px] text-slate-600 leading-snug line-clamp-1 mb-1">
+                      <span className="font-semibold text-slate-700">Category:</span>{' '}
                       {product.therapeuticCategory}
+                    </p>
+                    <p className="hidden md:block text-[11px] text-slate-500 leading-snug line-clamp-1 mb-2.5">
+                      <span className="font-semibold text-slate-700">Mfg Partner:</span>{' '}
+                      {product.manufacturerName}
                     </p>
 
                     {/* 6. Maximum two short benefits (desktop/tablet) */}
@@ -262,8 +268,8 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                     onClick={() => onSelectProduct(product)}
                     className="inline-flex items-center gap-0.5 md:gap-1 text-[11px] md:text-xs font-semibold text-[#0B2545] hover:text-sky-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
                   >
-                    <span className="md:hidden">Visual Aid</span>
-                    <span className="hidden md:inline">View Visual Aid</span>
+                    <span className="md:hidden">Specs</span>
+                    <span className="hidden md:inline">Specs &amp; Quote</span>
                     <ArrowUpRight className="w-3 h-3 md:w-3.5 md:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>
@@ -313,8 +319,8 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                       <th className="py-3.5 px-4">Brand Name</th>
                       <th className="py-3.5 px-4">Composition</th>
                       <th className="py-3.5 px-4">Strength / Pack</th>
-                      <th className="py-3.5 px-4">Therapeutic Category</th>
-                      <th className="py-3.5 px-4 text-right">Visual Aid</th>
+                      <th className="py-3.5 px-4">Manufacturer</th>
+                      <th className="py-3.5 px-4 text-right">Details</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 text-sm">
@@ -334,10 +340,11 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                         </td>
                         <td className="py-4 px-4 font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap align-top">
                           <div className="font-medium text-slate-800">{product.strengthSummary}</div>
-                          <div className="text-slate-500 mt-0.5">{product.packSize}</div>
+                          <div className="text-slate-500 mt-0.5">{product.packagingType}</div>
                         </td>
                         <td className="py-4 px-4 text-slate-600 align-top">
-                          {product.therapeuticCategory}
+                          <div className="font-medium text-[#0B2545]">{product.manufacturerName}</div>
+                          <div className="text-xs text-slate-500 mt-0.5">{product.therapeuticCategory}</div>
                         </td>
                         <td className="py-4 px-4 text-right align-top whitespace-nowrap">
                           <button
@@ -345,7 +352,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                             onClick={() => onSelectProduct(product)}
                             className="text-xs font-semibold text-sky-700 hover:text-[#0B2545] underline underline-offset-4 py-1 px-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                           >
-                            Inspect Sheet
+                            Specs &amp; Quote
                           </button>
                         </td>
                       </tr>

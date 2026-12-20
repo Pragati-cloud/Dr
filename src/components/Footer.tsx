@@ -1,11 +1,13 @@
-import { ArrowUpRight, ChevronRight, Info, LayoutGrid, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, FileBadge, Info, LayoutGrid, MapPin, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { COMPANY_CREDENTIALS } from '../data/pharmaData';
 
 const NAV_LINKS = [
-  { href: '#about', label: 'About Us & Mission' },
-  { href: '#portfolio', label: 'Product Portfolio' },
-  { href: '#segments', label: 'Therapeutic Segments' },
-  { href: '#partners', label: 'Manufacturing & Distribution' },
-  { href: '#contact', label: 'Contact Us' },
+  { href: '/#portfolio', label: 'Product Portfolio' },
+  { href: '/#partners', label: 'Manufacturing Partners' },
+  { href: '/#distribution', label: 'Distribution Opportunities' },
+  { href: '/company-compliance', label: 'Compliance & Credentials' },
+  { href: '/#contact', label: 'Become a Distributor' },
 ];
 
 export function Footer() {
@@ -77,25 +79,41 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Connect With Us Column */}
+          {/* Company & Regulatory Information Column */}
           <div className="md:col-span-3 md:border-l md:border-white/10 md:pl-7 space-y-3 text-sm">
             <div className="flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0">
-                <Send className="w-4 h-4 text-sky-400" />
+                <FileBadge className="w-4 h-4 text-sky-400" />
               </span>
-              <h3 className="font-display text-sm font-semibold text-white">Connect With Us</h3>
+              <h3 className="font-display text-sm font-semibold text-white">
+                Company &amp; Regulatory Info
+              </h3>
             </div>
-            <p className="text-[13px] text-slate-300 leading-relaxed">
-              For product enquiries, distribution opportunities and business collaborations, please connect with us.
-            </p>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/40 text-xs font-semibold text-white transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-sky-400" />
-              <span>Product &amp; Business Enquiries</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
-            </a>
+            <div className="space-y-2 text-[12.5px] text-slate-300">
+              <div>
+                <span className="text-[11px] text-slate-400 block">GSTIN</span>
+                <span className="font-mono font-semibold text-white">
+                  {COMPANY_CREDENTIALS.gstin}
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-400 block">Wholesale Drug Licences</span>
+                <div className="font-mono text-xs text-sky-300">
+                  {COMPANY_CREDENTIALS.drugLicences[0].number}
+                </div>
+                <div className="font-mono text-xs text-sky-300">
+                  {COMPANY_CREDENTIALS.drugLicences[1].number}
+                </div>
+              </div>
+              <Link
+                href="/company-compliance"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 pt-1"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Verify Full Credentials</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 

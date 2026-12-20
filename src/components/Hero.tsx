@@ -1,13 +1,15 @@
 'use client';
 
-import { ArrowRight, ArrowUpRight, Wind } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, CheckCircle2, FileBadge, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { PRODUCTS, type PharmaProduct } from '../data/pharmaData';
+import { COMPANY_CREDENTIALS, PRODUCTS, type PharmaProduct } from '../data/pharmaData';
 import { PackIllustration } from './PackIllustration';
 
 interface HeroProps {
   onSelectProduct: (product: PharmaProduct) => void;
+  onPartnerInquiry: () => void;
 }
 
 const FEATURED_PRODUCTS: { product: PharmaProduct; shortLabel: string }[] = [
@@ -19,7 +21,7 @@ const FEATURED_PRODUCTS: { product: PharmaProduct; shortLabel: string }[] = [
   { product: PRODUCTS[5], shortLabel: 'RAIR' },   // RAIR-D
 ];
 
-export function Hero({ onSelectProduct }: HeroProps) {
+export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
   const [activeId, setActiveId] = useState<string>(FEATURED_PRODUCTS[1].product.id);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -88,38 +90,50 @@ export function Hero({ onSelectProduct }: HeroProps) {
             className="lg:col-span-5 flex flex-col items-start"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-white shadow-[0_2px_10px_rgba(11,37,69,0.05)] mb-5">
-              <Wind className="w-3.5 h-3.5 text-[#0277BD]" />
+              <Building2 className="w-3.5 h-3.5 text-[#0277BD]" />
               <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#084C7A] uppercase whitespace-nowrap">
-                RESPIRING A HEALTHIER TOMORROW
+                B2B PHARMACEUTICAL DISTRIBUTION PORTAL
               </span>
             </div>
 
             <h1
-              className="font-display font-bold tracking-tight text-[#151D28] leading-[1.06] mb-6 sm:mb-7"
-              style={{ fontSize: 'clamp(2.25rem, 4.1vw, 3.7rem)', textWrap: 'balance' }}
+              className="font-display font-bold tracking-tight text-[#151D28] leading-[1.06] mb-4 sm:mb-5"
+              style={{ fontSize: 'clamp(2.15rem, 3.9vw, 3.4rem)', textWrap: 'balance' }}
             >
-              Breathing Life.
-              <br />
-              <span className="text-[#0277BD]">Building Health.</span>
+              Your Trusted Partner in{' '}
+              <span className="text-[#0277BD]">Pharmaceutical Distribution.</span>
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#portfolio"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full shadow-[0_6px_20px_rgba(6,78,123,0.22)] transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
+            <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed mb-5 sm:mb-6 max-w-lg">
+              Partner with AIR Pharmaceuticals for respiratory &amp; allied formulations backed by
+              verified manufacturing partners, wholesale drug licences, and dedicated territory
+              support.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={onPartnerInquiry}
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full shadow-[0_6px_20px_rgba(6,78,123,0.22)] transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
               >
-                <span>Explore Product Portfolio</span>
+                <span>Become a Distributor</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </button>
 
               <a
-                href="/assets/AIR-Pharmaceuticals-Brochure.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#portfolio"
                 className="inline-flex items-center justify-center px-5 py-3 text-xs sm:text-sm font-semibold text-slate-800 bg-white/92 hover:bg-white border border-white rounded-full shadow-[0_4px_14px_rgba(11,37,69,0.06)] transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
               >
-                Brochure PDF
+                Explore Products
               </a>
+
+              <Link
+                href="/company-compliance"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold text-[#064E7B] bg-sky-50/95 hover:bg-white border border-sky-200/80 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Verify Credentials</span>
+              </Link>
             </div>
           </motion.div>
 
@@ -133,13 +147,30 @@ export function Hero({ onSelectProduct }: HeroProps) {
             transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 flex flex-col gap-4"
           >
-            {/* Top Mission Statement Card */}
-            <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-white/95 shadow-[0_12px_36px_rgba(11,37,69,0.07)] p-5 sm:p-6">
-              <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                High-quality, evidence-based therapies across Respiratory Care, Allergy &amp; Airway
-                Care, Anti-Infective Care, Gastrointestinal Care, and Immunity &amp; Nutritional
-                Support.
-              </p>
+            {/* Top B2B Partner Summary Card */}
+            <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-white/95 shadow-[0_12px_36px_rgba(11,37,69,0.07)] p-5 sm:p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0277BD]">
+                  Commercial &amp; Partner Readiness
+                </span>
+                <span className="font-mono text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  GST &amp; Licensed
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-xs text-slate-700 pt-1">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0277BD] shrink-0" />
+                  <span>Reliable Supply</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0277BD] shrink-0" />
+                  <span>Quality Assured</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0277BD] shrink-0" />
+                  <span>B2B Support</span>
+                </div>
+              </div>
             </div>
 
             {/* Bottom Featured Product Card */}
@@ -221,21 +252,64 @@ export function Hero({ onSelectProduct }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Bottom Floating Metadata Pill Strip */}
-        <div className="mt-4 pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="rounded-2xl sm:rounded-full bg-white/90 backdrop-blur-md border border-white/95 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 sm:px-5 py-2.5 sm:py-2 text-[11px] sm:text-xs text-slate-700 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="font-medium text-slate-900">
-              Vaishali, Ghaziabad · UP, India
-            </span>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <span>Respiratory &amp; Allied Healthcare</span>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <span>GMP-Aligned Manufacturing</span>
+        {/* Bottom Company Credibility Strip */}
+        <div className="mt-4 pt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="rounded-xl bg-white/92 backdrop-blur-md border border-white/95 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 py-3 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0277BD] shrink-0">
+              <FileBadge className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                GSTIN Registered
+              </div>
+              <div className="font-mono text-xs font-bold text-[#0B2545] truncate">
+                {COMPANY_CREDENTIALS.gstin}
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-full bg-white/90 backdrop-blur-md border border-white/95 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-wider text-[#084C7A] uppercase whitespace-nowrap tabular-nums">
-            6 CORE FORMULATIONS · 5 CARE SEGMENTS
+          <div className="rounded-xl bg-white/92 backdrop-blur-md border border-white/95 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 py-3 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0277BD] shrink-0">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Wholesale Drug Licences
+              </div>
+              <div className="font-mono text-[11px] font-bold text-[#0B2545] truncate">
+                20B/7533/47/2026 · 21B/7534/47/2026
+              </div>
+            </div>
           </div>
+
+          <div className="rounded-xl bg-white/92 backdrop-blur-md border border-white/95 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 py-3 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0277BD] shrink-0">
+              <Building2 className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Manufacturing Partners
+              </div>
+              <div className="text-xs font-bold text-[#0B2545] truncate">
+                Symbiosis Group &amp; Legency Remedies
+              </div>
+            </div>
+          </div>
+
+          <Link
+            href="/company-compliance"
+            className="rounded-xl bg-white/92 hover:bg-white backdrop-blur-md border border-white/95 hover:border-sky-300 shadow-[0_4px_18px_rgba(11,37,69,0.06)] px-4 py-3 flex items-center justify-between gap-2 transition-colors group"
+          >
+            <div className="min-w-0">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Partner Standards
+              </div>
+              <div className="text-xs font-bold text-[#0B2545] truncate">
+                ISO 9001:2015 · GMP · WHO-GMP · PIC/S
+              </div>
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-[#0277BD] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </Link>
         </div>
       </div>
     </section>

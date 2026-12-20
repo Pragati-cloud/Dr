@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
 import { useState } from 'react';
 
 interface NavbarProps {
@@ -8,12 +9,13 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#top', active: true },
-  { label: 'About Us', href: '#about', active: false },
-  { label: 'Portfolio', href: '#portfolio', active: false },
-  { label: 'Segments', href: '#segments', active: false },
-  { label: 'Partners', href: '#partners', active: false },
-  { label: 'Contact', href: '#contact', active: false },
+  { label: 'Home', href: '/#top', active: true },
+  { label: 'Products', href: '/#portfolio', active: false },
+  { label: 'Manufacturing', href: '/#partners', active: false },
+  { label: 'Distribution', href: '/#distribution', active: false },
+  { label: 'Compliance', href: '/company-compliance', active: false },
+  { label: 'About Us', href: '/#about', active: false },
+  { label: 'Contact', href: '/#contact', active: false },
 ];
 
 export function Navbar({ onPartnerInquiry }: NavbarProps) {
@@ -41,7 +43,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
           aria-label="Primary navigation"
         >
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className={`py-0.5 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded ${
@@ -51,7 +53,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -61,7 +63,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
             onClick={onPartnerInquiry}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full shadow-[0_4px_16px_rgba(6,78,123,0.22)] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
           >
-            Enquire Now
+            Become a Distributor
           </button>
 
           <button
@@ -80,7 +82,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
         <div className="pointer-events-auto md:hidden mx-4 rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xl px-4 py-4 space-y-2">
           <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
@@ -91,7 +93,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="pt-2 border-t border-slate-100">
@@ -103,7 +105,7 @@ export function Navbar({ onPartnerInquiry }: NavbarProps) {
               }}
               className="w-full px-4 py-2.5 text-sm font-semibold text-white bg-[#064E7B] hover:bg-[#053E63] rounded-full transition-colors min-h-[44px]"
             >
-              Enquire Now
+              Become a Distributor
             </button>
           </div>
         </div>

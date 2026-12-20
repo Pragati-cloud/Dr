@@ -2,7 +2,9 @@
 
 import {
   ArrowUpRight,
+  Award,
   Building2,
+  CheckCircle2,
   Factory,
   Handshake,
   Hospital,
@@ -11,14 +13,9 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { PARTNERSHIP_CATEGORIES } from '../data/pharmaData';
+import Link from 'next/link';
+import { MANUFACTURING_PARTNERS, PARTNERSHIP_CATEGORIES } from '../data/pharmaData';
 import { LocationMap } from './LocationMap';
-
-const MANUFACTURING_FACILITY_QUERIES = [
-  'Symbiosis Pharmaceuticals Pvt. Ltd., Suketi Road, Kala Amb, Sirmour, Himachal Pradesh 173030, India',
-  'Suketi Road, Kala Amb, Sirmour, Himachal Pradesh 173030, India',
-  'Kala Amb, Sirmour, Himachal Pradesh 173030, India',
-];
 
 interface PartnersAndManufacturingProps {
   onSelectPartnershipType: (role: string) => void;
@@ -51,69 +48,99 @@ export function PartnersAndManufacturing({
                 </div>
 
                 <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#0B2545] mb-2 sm:mb-3">
-                  GMP-Aligned Manufacturing Collaboration
+                  Verified Manufacturing Partnerships
                 </h2>
 
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3 sm:mb-4">
-                  We collaborate with pharmaceutical manufacturing partners to bring our
-                  formulations to healthcare professionals and the market in compliance with
-                  applicable regulatory and quality standards.
+                  AIR Pharmaceuticals collaborates with established, certified pharmaceutical
+                  manufacturers with in-house QC laboratories and R&amp;D capabilities:
                 </p>
 
-                <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-sky-50/60 border border-slate-200 rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3 mb-3 sm:mb-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="text-[11px] sm:text-xs font-semibold text-sky-700">
-                      Identified Manufacturing Facility (Per Supplied Packaging)
-                    </div>
-                    <Factory className="w-4 h-4 sm:w-5 sm:h-5 text-sky-700/70 shrink-0" />
-                  </div>
+                <div className="space-y-3 mb-3 sm:mb-4">
+                  {MANUFACTURING_PARTNERS.map((partner, idx) => (
+                    <div
+                      key={partner.id}
+                      className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-sky-50/60 border border-slate-200 rounded-xl p-3 sm:p-4 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="text-[11px] sm:text-xs font-semibold text-sky-700">
+                          {partner.unitLabel}
+                        </div>
+                        <Factory className="w-4 h-4 text-sky-700/70 shrink-0" />
+                      </div>
 
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#0B2545] shrink-0 shadow-2xs">
-                      <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-sm sm:text-base font-bold text-[#0B2545]">
-                        Symbiosis Pharmaceuticals Pvt. Ltd.
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-0.5 sm:mt-1">
-                        Suketi Road, Kala Amb, Sirmour,
-                        <br />
-                        Himachal Pradesh – 173030, India
-                      </p>
-                    </div>
-                  </div>
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#0B2545] shrink-0 shadow-2xs">
+                          <Building2 className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <h3 className="font-display text-sm sm:text-base font-bold text-[#0B2545]">
+                            {partner.name}
+                          </h3>
+                          {partner.shortName !== partner.name && (
+                            <p className="text-[11px] font-medium text-sky-800">
+                              {partner.shortName} (7 Group Units · Est. {partner.established})
+                            </p>
+                          )}
+                          <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
+                            {partner.address}
+                          </p>
+                        </div>
+                      </div>
 
-                  <LocationMap
-                    title="Symbiosis Pharmaceuticals Pvt. Ltd."
-                    subtitle="Suketi Road, Kala Amb, Sirmour, Himachal Pradesh – 173030, India"
-                    badgeText="Kala Amb · HP 173030"
-                    searchQueries={MANUFACTURING_FACILITY_QUERIES}
-                    heightClassName="h-32 sm:h-36"
-                    defaultZoom={14}
-                  />
+                      <div className="flex flex-wrap gap-1.5">
+                        {partner.certifications.map((cert) => (
+                          <span
+                            key={cert}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-[10.5px] font-semibold text-emerald-800"
+                          >
+                            <Award className="w-3 h-3" />
+                            <span>{cert}</span>
+                          </span>
+                        ))}
+                      </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-2.5 sm:pt-3 border-t border-slate-200/80 text-[11px] sm:text-xs">
-                    <div>
-                      <span className="text-slate-500 block">Quality Alignment</span>
-                      <span className="font-semibold text-[#0B2545]">GMP-Compliant Facilities</span>
+                      {idx === 0 && (
+                        <LocationMap
+                          title={partner.name}
+                          subtitle={partner.address}
+                          badgeText="Kala Amb · HP 173030"
+                          searchQueries={MANUFACTURING_PARTNERS[0].searchQueries}
+                          heightClassName="h-28 sm:h-32"
+                          defaultZoom={14}
+                        />
+                      )}
+
+                      <ul className="space-y-1 pt-1">
+                        {partner.highlights.slice(0, 2).map((h) => (
+                          <li key={h} className="flex items-start gap-1.5 text-[11px] text-slate-600">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-sky-700 shrink-0 mt-0.5" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <div>
-                      <span className="text-slate-500 block">Documentation</span>
-                      <span className="font-semibold text-[#0B2545]">Product-Wise Licensing</span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed pt-3 sm:pt-4 border-t border-slate-200">
-                Regulatory Notice: Manufacturing and licensing details are displayed product-wise as
-                per the applicable approved packaging and official documentation.
-              </p>
+              <div className="pt-3 sm:pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] text-slate-500">
+                  Separate licensed manufacturing entities per supplied packaging.
+                </span>
+                <Link
+                  href="/company-compliance"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-[#0B2545] transition-colors"
+                >
+                  <span>View Manufacturing &amp; Compliance Details</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </motion.div>
 
           <motion.div
+            id="distribution"
             initial={{ opacity: 1, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}

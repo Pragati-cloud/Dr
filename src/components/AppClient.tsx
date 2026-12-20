@@ -127,11 +127,14 @@ export function AppClient({ mapsApiKey }: AppClientProps) {
           <Navbar onPartnerInquiry={handlePartnerInquiry} />
 
           <main className="flex-1">
-            <Hero onSelectProduct={setSelectedProduct} />
-            <AboutMission />
+            <Hero
+              onSelectProduct={setSelectedProduct}
+              onPartnerInquiry={handlePartnerInquiry}
+            />
             <ProductPortfolio onSelectProduct={setSelectedProduct} />
             <TherapeuticAndWhy />
             <PartnersAndManufacturing onSelectPartnershipType={handleSelectPartnershipType} />
+            <AboutMission />
             <BrochureGallery />
             <ContactSection
               preselectedRole={enquiryRole}

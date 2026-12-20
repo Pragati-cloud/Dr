@@ -162,10 +162,36 @@ export function ProductModal({ product, onClose, onEnquireProduct }: ProductModa
                     </ul>
                   </div>
 
+                  <div className="bg-sky-50/60 border border-sky-200/80 rounded-lg p-3 space-y-2">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-sky-800">
+                      Marketing &amp; Manufacturing Traceability
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <div>
+                        <span className="text-slate-500 block text-[11px]">Marketing Company</span>
+                        <span className="font-semibold text-[#0B2545]">{product.marketingCompany}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block text-[11px]">Packaging</span>
+                        <span className="font-medium text-slate-800">{product.packagingType}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block text-[11px]">Manufacturing Partner</span>
+                        <span className="font-semibold text-[#0B2545]">{product.manufacturerName}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block text-[11px]">Quality Standard</span>
+                        <span className="font-medium text-emerald-800">{product.qualityStandard}</span>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-slate-500 pt-1 border-t border-sky-200/60">
+                      Mfg. Address: {product.manufacturerAddress}
+                    </p>
+                  </div>
+
                   <div className="bg-slate-50 border border-slate-200 rounded-md px-3 py-2 text-[11px] text-slate-600 leading-snug">
-                    Prescribing &amp; Packaging Notice: Manufacturing, batch licensing, and approved
-                    indications must be verified against the approved carton packaging and
-                    prescribing information provided for healthcare professionals.
+                    Distributor &amp; Regulatory Notice: Batch manufacturing licences and approved
+                    prescribing details should be verified against the supplied carton packaging.
                   </div>
                 </div>
 
@@ -175,7 +201,7 @@ export function ProductModal({ product, onClose, onEnquireProduct }: ProductModa
                     onClick={() => onEnquireProduct(product.name)}
                     className="px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#0B2545] hover:bg-sky-700 rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                   >
-                    Enquire About {product.name}
+                    Request Distributor Quote
                   </button>
 
                   <a

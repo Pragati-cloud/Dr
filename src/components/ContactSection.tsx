@@ -30,6 +30,8 @@ interface FormState {
   fullName: string;
   organization: string;
   role: string;
+  gstin: string;
+  drugLicence: string;
   email: string;
   phone: string;
   cityState: string;
@@ -39,6 +41,7 @@ interface FormState {
 
 interface FormErrors {
   fullName?: string;
+  organization?: string;
   email?: string;
   phone?: string;
   message?: string;
@@ -49,6 +52,8 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     fullName: '',
     organization: '',
     role: PARTNERSHIP_CATEGORIES[0],
+    gstin: '',
+    drugLicence: '',
     email: '',
     phone: '',
     cityState: '',
@@ -76,6 +81,9 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     const nextErrors: FormErrors = {};
     if (!form.fullName.trim() || form.fullName.trim().length < 2) {
       nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!form.organization.trim() || form.organization.trim().length < 2) {
+      nextErrors.organization = 'Please enter your firm or business name.';
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(form.email.trim())) {
@@ -107,6 +115,8 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
       fullName: '',
       organization: '',
       role: PARTNERSHIP_CATEGORIES[0],
+      gstin: '',
+      drugLicence: '',
       email: '',
       phone: '',
       cityState: '',
@@ -269,11 +279,11 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                   <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
                     <div className="pb-3 border-b border-slate-200">
                       <h3 className="font-display text-lg font-bold text-[#0B2545]">
-                        Product &amp; Distribution Enquiry
+                        Distributor Onboarding &amp; Bulk Quotation Enquiry
                       </h3>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        Complete the details below for official product documentation, stockist
-                        enquiries, or institutional partnerships.
+                        Submit your firm details, GSTIN, drug licence number, and target territory
+                        for distributor onboarding or bulk pricing quotations.
                       </p>
                     </div>
 
@@ -310,15 +320,61 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                           htmlFor="organization"
                           className="block text-xs font-semibold text-slate-700 mb-1.5"
                         >
-                          Clinic / Hospital / Firm Name
+                          Firm / Business Name *
                         </label>
                         <input
                           id="organization"
                           type="text"
                           value={form.organization}
                           onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                          placeholder="Organization name"
-                          className="w-full px-3.5 py-2.5 text-sm rounded-md border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
+                          placeholder="Distributor / Stockist / Hospital name"
+                          className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-600/20 ${
+                            errors.organization
+                              ? 'border-rose-600 focus:border-rose-600'
+                              : 'border-slate-200 focus:border-sky-600'
+                          }`}
+                        />
+                        {errors.organization && (
+                          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>{errors.organization}</span>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="gstin"
+                          className="block text-xs font-semibold text-slate-700 mb-1.5"
+                        >
+                          Firm GSTIN
+                        </label>
+                        <input
+                          id="gstin"
+                          type="text"
+                          value={form.gstin}
+                          onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })}
+                          placeholder="e.g. 23XXXXX0000X1Z5"
+                          className="w-full px-3.5 py-2.5 text-sm font-mono rounded-md border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="drugLicence"
+                          className="block text-xs font-semibold text-slate-700 mb-1.5"
+                        >
+                          Drug Licence No. (20B / 21B)
+                        </label>
+                        <input
+                          id="drugLicence"
+                          type="text"
+                          value={form.drugLicence}
+                          onChange={(e) => setForm({ ...form, drugLicence: e.target.value })}
+                          placeholder="Wholesale / Retail DL Number"
+                          className="w-full px-3.5 py-2.5 text-sm font-mono rounded-md border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
                         />
                       </div>
                     </div>

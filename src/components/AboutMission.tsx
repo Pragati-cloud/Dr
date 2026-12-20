@@ -6,10 +6,10 @@ import { MISSION_POINTS, OUR_COMMITMENT, PROMISE_PILLARS } from '../data/pharmaD
 import { BrandMark } from './BrandMark';
 
 const KEY_FACTS = [
-  { value: 'Vaishali, UP', label: 'Corporate Headquarters' },
-  { value: '6', label: 'Core & Allied Formulations' },
-  { value: '5', label: 'Therapeutic Segments' },
-  { value: 'GMP', label: 'Compliant Manufacturing Facilities' },
+  { value: '23ACPFA0306A1Z8', label: 'Registered GSTIN' },
+  { value: '20B & 21B', label: 'Wholesale Drug Licences' },
+  { value: '2 Partners', label: 'Symbiosis Group & Legency' },
+  { value: '6 Brands', label: 'Commercial Portfolio' },
 ];
 
 const PROMISE_ICONS = [ShieldCheck, Award, Microscope, HeartPulse];
@@ -93,25 +93,28 @@ export function AboutMission() {
             className="lg:col-span-6 flex flex-col justify-between gap-5 sm:gap-8"
           >
             <div>
-              <p className="text-xs font-semibold text-sky-700 mb-1.5 sm:mb-2">About Us</p>
+              <p className="text-xs font-semibold text-sky-700 mb-1.5 sm:mb-2">
+                About AIR Pharmaceuticals
+              </p>
               <h2 className="font-display text-xl sm:text-3xl font-bold tracking-tight text-[#0B2545] mb-3.5 sm:mb-5">
-                Focused on Respiratory Medicine &amp; Ethical Healthcare Marketing
+                Pharmaceutical Marketing &amp; B2B Distribution Operations
               </h2>
               <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                 <p>
-                  AIR PHARMACEUTICALS is a pharmaceutical company headquartered at Vaishali,
-                  Ghaziabad, Uttar Pradesh, India. We are committed to developing a strong presence
-                  in the Indian pharmaceutical sector, with particular emphasis on respiratory
-                  medicine.
+                  AIR PHARMACEUTICALS is an Indian pharmaceutical marketing and wholesale
+                  distribution organisation headquartered at Vaishali, Ghaziabad, Uttar Pradesh,
+                  operating under registered GSTIN (23ACPFA0306A1Z8) and valid Form 20B &amp; 21B
+                  wholesale drug licences.
                 </p>
                 <p>
-                  Our approach combines scientific understanding, quality-conscious pharmaceutical
-                  products, and a dedicated commitment to healthcare professionals and patients.
+                  We partner with certified manufacturing facilities — including Symbiosis
+                  Pharmaceuticals Pvt. Ltd. and Legency Remedies Pvt. Ltd. — to ensure consistent
+                  product quality, batch traceability, and reliable commercial availability.
                 </p>
                 <p>
-                  We aim to establish AIR PHARMACEUTICALS as a trusted pharmaceutical marketing
-                  organisation recognised for its respiratory healthcare portfolio, professional
-                  ethics, and commitment to better breathing.
+                  Our focus is on building long-term, transparent business relationships with
+                  authorized distributors, stockists, wholesalers, and institutional buyers across
+                  India.
                 </p>
               </div>
             </div>

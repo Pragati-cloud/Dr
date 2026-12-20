@@ -24,8 +24,91 @@ export interface PharmaProduct {
   brochureImage: string;
   brochurePage: number;
   rxRequired: boolean;
+  marketingCompany: string;
+  manufacturerName: string;
+  manufacturerAddress: string;
+  packagingType: string;
+  qualityStandard: string;
   sourceNote?: string;
 }
+
+export const COMPANY_CREDENTIALS = {
+  legalName: 'AIR PHARMACEUTICALS',
+  tagline: 'Respiring a Healthier Tomorrow',
+  gstin: '23ACPFA0306A1Z8',
+  drugLicences: [
+    { label: 'Wholesale Drug Licence (Form 20B)', number: '20B/7533/47/2026' },
+    { label: 'Wholesale Drug Licence (Form 21B)', number: '21B/7534/47/2026' },
+  ],
+  regulatoryNote:
+    'Form 20B and Form 21B are wholesale drug licences held for pharmaceutical distribution. Manufacturing is conducted through licensed partner facilities.',
+  marketingOffice:
+    'E-1407, Express Green, Sector-1, Vaishali, Ghaziabad, Uttar Pradesh – 201010, India',
+};
+
+export interface ManufacturingPartner {
+  id: string;
+  name: string;
+  shortName: string;
+  unitLabel: string;
+  address: string;
+  searchQueries: string[];
+  certifications: string[];
+  highlights: string[];
+  established?: string;
+  groupUnits?: { name: string; location: string }[];
+}
+
+export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
+  {
+    id: 'symbiosis',
+    name: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    shortName: 'Symbiosis Group of Pharma Companies',
+    unitLabel: 'Plant-I · Primary Partner Facility',
+    address: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    searchQueries: [
+      'Symbiosis Pharmaceuticals Pvt. Ltd., Suketi Road, Kala Amb, Sirmour, Himachal Pradesh 173030, India',
+      'Suketi Road, Kala Amb, Sirmour, Himachal Pradesh 173030, India',
+      'Kala Amb, Sirmour, Himachal Pradesh 173030, India',
+    ],
+    established: '2006',
+    certifications: ['ISO 9001:2015', 'GMP', 'WHO-GMP', 'PIC/S Approved'],
+    highlights: [
+      'Part of Symbiosis Group (7 manufacturing units across HP, Gujarat & Haryana)',
+      'Self-contained in-house QC laboratories & R&D facilities',
+      'Dedicated QA, QC, and technical manufacturing teams',
+      'Capabilities spanning tablets, capsules, softgels, inhalation & allied formulations',
+    ],
+    groupUnits: [
+      { name: 'Symbiosis Pharmaceuticals Pvt. Ltd. (Plant-I)', location: 'Suketi Road, Kala Amb – 173030 (HP)' },
+      { name: 'Saitech Medicare Pvt. Ltd. (Plant-II)', location: 'Trilokpur Road, Kala Amb – 173030 (HP)' },
+      { name: 'Ovation Remedies (Plant-III)', location: 'Trilokpur Road, Kala Amb – 173030 (HP)' },
+      { name: 'Prism Medico & Pharmacy Ltd.', location: 'Suketi Road, Kala Amb – 173030 (HP)' },
+      { name: 'Hightech Healthcare', location: 'Kala Amb – 173030 (HP)' },
+      { name: 'Symbiosis Bioscience Pvt. Ltd.', location: 'Ahmedabad, Gujarat – 380051' },
+      { name: 'Infuze Well Private Limited', location: 'Shahzadpur, Ambala, Haryana' },
+    ],
+  },
+  {
+    id: 'legency',
+    name: 'Legency Remedies Pvt. Ltd.',
+    shortName: 'Legency Remedies Pvt. Ltd.',
+    unitLabel: 'Manufacturing Partner Unit 2',
+    address: 'Village Katha, Tehsil Baddi (or Nalagarh), District Solan, Himachal Pradesh – 173205, India',
+    searchQueries: [
+      'Legency Remedies Pvt. Ltd., Village Katha, Baddi, Solan, Himachal Pradesh 173205, India',
+      'Village Katha, Baddi, Solan, Himachal Pradesh 173205, India',
+      'Baddi, Solan, Himachal Pradesh 173205, India',
+    ],
+    certifications: ['ISO 9001:2015 Certified', 'GMP Certified', 'WHO-GMP Compliant', 'PIC/S Approved'],
+    highlights: [
+      'State-of-the-art pharmaceutical manufacturing facility in Baddi pharma hub',
+      'Quality-focused production processes with strict regulatory compliance',
+      'Reliable supply capacity supporting consistent commercial availability',
+      'Dedicated manufacturing support for respiratory and allied formulations',
+    ],
+  },
+];
 
 export const PRODUCTS: PharmaProduct[] = [
   {
@@ -54,6 +137,11 @@ export const PRODUCTS: PharmaProduct[] = [
     brochureImage: '/assets/brochure/page-6.webp?v=2',
     brochurePage: 6,
     rxRequired: true,
+    marketingCompany: 'AIR PHARMACEUTICALS',
+    manufacturerName: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    manufacturerAddress: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    packagingType: '10 x 10 Alu-Alu / Blister Box',
+    qualityStandard: 'GMP / WHO-GMP / ISO 9001:2015 Partner Facility',
   },
   {
     id: 'airpod-200',
@@ -81,6 +169,11 @@ export const PRODUCTS: PharmaProduct[] = [
     brochureImage: '/assets/brochure/page-4.webp?v=2',
     brochurePage: 4,
     rxRequired: true,
+    marketingCompany: 'AIR PHARMACEUTICALS',
+    manufacturerName: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    manufacturerAddress: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    packagingType: '10 x 10 Alu-Alu / Blister Box',
+    qualityStandard: 'GMP / WHO-GMP / ISO 9001:2015 Partner Facility',
   },
   {
     id: 'airform-b-200',
@@ -108,6 +201,11 @@ export const PRODUCTS: PharmaProduct[] = [
     brochureImage: '/assets/brochure/page-1.webp?v=2',
     brochurePage: 1,
     rxRequired: true,
+    marketingCompany: 'AIR PHARMACEUTICALS',
+    manufacturerName: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    manufacturerAddress: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    packagingType: '30 Capsules HDPE Container + Carton (DPI)',
+    qualityStandard: 'GMP / WHO-GMP / ISO 9001:2015 Partner Facility',
     sourceNote: 'Refer to approved carton and prescribing leaflet for batch-specific strength and DPI instructions.',
   },
   {
@@ -136,6 +234,11 @@ export const PRODUCTS: PharmaProduct[] = [
     brochureImage: '/assets/brochure/page-2.webp?v=2',
     brochurePage: 2,
     rxRequired: true,
+    marketingCompany: 'AIR PHARMACEUTICALS',
+    manufacturerName: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    manufacturerAddress: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    packagingType: '30 Capsules HDPE Container + Carton (DPI)',
+    qualityStandard: 'GMP / WHO-GMP / ISO 9001:2015 Partner Facility',
   },
   {
     id: 'airmv-capsules',
@@ -163,6 +266,11 @@ export const PRODUCTS: PharmaProduct[] = [
     brochureImage: '/assets/brochure/page-3.webp?v=2',
     brochurePage: 3,
     rxRequired: false,
+    marketingCompany: 'AIR PHARMACEUTICALS',
+    manufacturerName: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    manufacturerAddress: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    packagingType: '10 x 10 Softgel Blister Box',
+    qualityStandard: 'GMP / WHO-GMP / ISO 9001:2015 Partner Facility',
   },
   {
     id: 'rair-d',
@@ -190,6 +298,11 @@ export const PRODUCTS: PharmaProduct[] = [
     brochureImage: '/assets/brochure/page-5.webp?v=2',
     brochurePage: 5,
     rxRequired: true,
+    marketingCompany: 'AIR PHARMACEUTICALS',
+    manufacturerName: 'Symbiosis Pharmaceuticals Pvt. Ltd.',
+    manufacturerAddress: 'Suketi Road, Kala Amb, Sirmaur, Himachal Pradesh – 173030, India',
+    packagingType: '10 x 10 Blister Box',
+    qualityStandard: 'GMP / WHO-GMP / ISO 9001:2015 Partner Facility',
     sourceNote: 'Featured in the official AIR Pharmaceuticals Product Brochure (Gastrointestinal Care).',
   },
 ];
@@ -270,37 +383,37 @@ export const THERAPEUTIC_SEGMENTS = [
 export const WHY_AIR_PILLARS = [
   {
     index: '01',
-    title: 'Quality Formulations',
-    description: 'Delivering evidence-based respiratory and allied formulations built to consistent quality standards.',
+    title: 'High-Demand Respiratory & Allied Range',
+    description: 'Focused portfolio across inhalation therapy, anti-infectives, allergy, GI, and nutritional care.',
   },
   {
     index: '02',
-    title: 'Manufactured in GMP Compliant Facilities',
-    description: 'Partnering with pharmaceutical manufacturing facilities committed to strict GMP compliance.',
+    title: 'Verified Manufacturing Partnerships',
+    description: 'Backed by Symbiosis Pharmaceuticals Pvt. Ltd. and Legency Remedies Pvt. Ltd. (ISO, GMP, WHO-GMP, PIC/S).',
   },
   {
     index: '03',
-    title: 'Scientifically Balanced Products',
-    description: 'Formulations designed for optimal clinical efficacy, safety, and patient adherence.',
+    title: 'Transparent Regulatory Compliance',
+    description: 'Registered GSTIN (23ACPFA0306A1Z8) and wholesale drug licences (20B & 21B) for confident onboarding.',
   },
   {
     index: '04',
-    title: 'Trusted by Healthcare Professionals',
-    description: 'Supporting physicians, pulmonologists, hospitals, and partners with ethical medical detailing.',
+    title: 'Reliable Supply & Territory Support',
+    description: 'Consistent stock availability, competitive commercial terms, and territory-wise distributor coordination.',
   },
   {
     index: '05',
-    title: 'Focus on Better Patient Outcomes',
-    description: 'Keeping patient relief, affordability, and improved quality of life at the centre of everything we do.',
+    title: 'Promotional & Detailing Collateral',
+    description: 'Complete product visual aids, clinical literature, and marketing support for field teams.',
   },
 ];
 
 export const PARTNERSHIP_CATEGORIES = [
-  'Pharmaceutical distributors',
-  'Stockists and wholesalers',
-  'Hospitals and healthcare institutions',
-  'Doctors and healthcare professionals',
-  'Pharmaceutical marketing partners',
+  'Authorized Distributor',
+  'Stockist & Wholesaler',
+  'Hospital & Institutional Supply',
+  'Pharmaceutical Marketing Partner',
+  'Bulk / Commercial Quotation',
 ];
 
 export const BROCHURE_SHEETS = [

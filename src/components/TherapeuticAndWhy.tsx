@@ -56,71 +56,17 @@ export function TherapeuticAndWhy() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14 lg:space-y-16">
         <div>
-          <div className="max-w-2xl mb-6 sm:mb-8">
-            <p className="text-xs font-medium text-sky-300 tracking-wide mb-1.5">
-              Our Therapeutic Segments
-            </p>
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white mb-2">
-              Comprehensive Clinical Coverage Across Respiratory &amp; Allied Care
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed tracking-[0.01em]">
-              Designed to support pulmonologists, general physicians, and hospital formularies with
-              focused therapies across core and allied segments.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-            {THERAPEUTIC_SEGMENTS.map((segment, index) => {
-              const Icon = SEGMENT_ICONS[index] ?? Wind;
-              return (
-                <motion.div
-                  key={segment.name}
-                  initial={{ opacity: 1, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.26, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -3 }}
-                  className="p-4 sm:p-5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-sky-400/40 transition-colors duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5 sm:mb-3.5">
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300">
-                        <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
-                      </div>
-                      <span className="font-mono text-[10px] sm:text-xs text-sky-300/80 tabular-nums">
-                        0{index + 1}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-sm sm:text-base font-semibold text-white mb-2">
-                      {segment.name}
-                    </h3>
-                    <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-300 leading-snug">
-                      {segment.conditions.map((cond) => (
-                        <li key={cond} className="flex items-start gap-1.5">
-                          <span className="text-sky-400 mt-1 text-[8px]" aria-hidden="true">●</span>
-                          <span>{cond}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="pt-8 sm:pt-12 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
             <div className="lg:col-span-4">
               <p className="text-xs font-medium text-sky-300 tracking-wide mb-1.5">
-                Why AIR Pharmaceuticals?
+                Why Partner With AIR Pharmaceuticals?
               </p>
               <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white mb-2.5 sm:mb-3">
-                Built on Scientific Integrity &amp; Clinical Trust
+                Tailored Advantages for Distributors &amp; Stockists
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed tracking-[0.01em]">
-                Every partnership and formulation decision reflects our commitment to patient
-                outcomes, ethical medical detailing, and dependable pharmaceutical quality.
+                A B2B partnership built on commercial reliability, transparent regulatory
+                credentials, verified manufacturing partners, and dedicated territory support.
               </p>
             </div>
 
@@ -150,6 +96,56 @@ export function TherapeuticAndWhy() {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </div>
+
+        <div className="pt-8 sm:pt-12 border-t border-white/10">
+          <div className="max-w-2xl mb-5 sm:mb-7">
+            <p className="text-xs font-medium text-sky-300 tracking-wide mb-1">
+              Therapeutic Coverage
+            </p>
+            <h2 className="font-display text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-white">
+              Five Core &amp; Allied Care Segments
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            {THERAPEUTIC_SEGMENTS.map((segment, index) => {
+              const Icon = SEGMENT_ICONS[index] ?? Wind;
+              return (
+                <motion.div
+                  key={segment.name}
+                  initial={{ opacity: 1, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.26, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -3 }}
+                  className="p-4 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-sky-400/40 transition-colors duration-200 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="font-mono text-[10px] text-sky-300/80 tabular-nums">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-sm font-semibold text-white mb-2">
+                      {segment.name}
+                    </h3>
+                    <ul className="space-y-1 text-xs text-slate-300 leading-snug">
+                      {segment.conditions.map((cond) => (
+                        <li key={cond} className="flex items-start gap-1.5">
+                          <span className="text-sky-400 mt-1 text-[8px]" aria-hidden="true">●</span>
+                          <span>{cond}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
