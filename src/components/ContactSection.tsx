@@ -15,6 +15,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { PARTNERSHIP_CATEGORIES, PRODUCTS } from '../data/pharmaData';
 import { LocationMap } from './LocationMap';
 
+const ENQUIRY_EMAIL = 'pragatimishra729@gmail.com';
+
 const MARKETING_OFFICE_QUERIES = [
   'Express Green, Sector 1, Vaishali, Ghaziabad, Uttar Pradesh 201010, India',
   'Sector 1, Vaishali, Ghaziabad, Uttar Pradesh 201010, India',
@@ -62,6 +64,8 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     if (preselectedRole) {
@@ -99,17 +103,52 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     return nextErrors;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length === 0) {
+    setSubmitError(null);
+    if (Object.keys(validationErrors).length !== 0) return;
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization})`,
+          _template: 'table',
+          Full_Name: form.fullName,
+          Firm_Name: form.organization,
+          Association_Category: form.role,
+          Firm_GSTIN: form.gstin || 'Not provided',
+          Drug_Licence_No: form.drugLicence || 'Not provided',
+          Email: form.email,
+          Phone: form.phone,
+          City_State: form.cityState || 'Not provided',
+          Product_Interest: form.productInterest,
+          Message: form.message,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
       setSubmitted(true);
+    } catch {
+      setSubmitError(
+        `Could not send automatically right now. Please email us directly at ${ENQUIRY_EMAIL}.`
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitError(null);
     setErrors({});
     setForm({
       fullName: '',
@@ -194,9 +233,14 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                     <h3 className="text-[11px] sm:text-xs font-semibold text-slate-500 mb-0.5 sm:mb-1">
                       Official Company Email
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-700">
-                      Connect via the business enquiry desk for official correspondence and
-                      catalogue requests.
+                    <a
+                      href={`mailto:${ENQUIRY_EMAIL}`}
+                      className="text-xs sm:text-sm font-semibold text-[#0052CC] hover:underline break-all"
+                    >
+                      {ENQUIRY_EMAIL}
+                    </a>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      For distributor enquiries, bulk quotations, and catalogue requests.
                     </p>
                   </div>
                 </div>
@@ -526,15 +570,33 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                       )}
                     </div>
 
+                    {submitError && (
+                      <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 flex flex-wrap items-center justify-between gap-2">
+                        <span>{submitError}</span>
+                        <a
+                          href={`mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(
+                            `AIR Pharmaceuticals Enquiry - ${form.organization || form.fullName}`
+                          )}&body=${encodeURIComponent(
+                            `Name: ${form.fullName}\nFirm: ${form.organization}\nCategory: ${form.role}\nGSTIN: ${form.gstin}\nDrug Licence: ${form.drugLicence}\nPhone: ${form.phone}\nCity/State: ${form.cityState}\nProduct: ${form.productInterest}\n\n${form.message}`
+                          )}`}
+                          className="font-semibold underline text-rose-900"
+                        >
+                          Open Email App
+                        </a>
+                      </div>
+                    )}
+
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                       <p className="text-xs text-slate-500">
-                        Intended for healthcare professionals, distributors, and business partners.
+                        Enquiries are sent to{' '}
+                        <span className="font-medium text-slate-700">{ENQUIRY_EMAIL}</span>.
                       </p>
                       <button
                         type="submit"
-                        className="px-6 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-[#0B2545] to-sky-700 hover:from-sky-700 hover:to-sky-600 rounded-md shadow-xs transition-all whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                        disabled={submitting}
+                        className="px-6 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-[#0B2545] to-sky-700 hover:from-sky-700 hover:to-sky-600 disabled:opacity-60 rounded-md shadow-xs transition-all whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                       >
-                        Submit Business Enquiry
+                        {submitting ? 'Sending Enquiry...' : 'Submit Business Enquiry'}
                       </button>
                     </div>
                   </form>
