@@ -12,6 +12,11 @@
     font-size: 15px;
     color: #0f172a;
     background-color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

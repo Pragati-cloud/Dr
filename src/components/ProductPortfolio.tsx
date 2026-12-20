@@ -256,16 +256,10 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
           </div>
         ) : viewMode === 'cards' ? (
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
-            {filteredProducts.map((product, idx) => (
-              <motion.article
+            {filteredProducts.map((product) => (
+              <article
                 key={product.id}
-                layout
-                initial={{ opacity: 1, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.28, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -3 }}
-                className="group bg-white border border-slate-200 hover:border-slate-300 hover:shadow-lg rounded-xl flex flex-col justify-between transition-all duration-200 overflow-hidden"
+                className="group bg-white border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:-translate-y-0.5 rounded-xl flex flex-col justify-between transition-all duration-200 overflow-hidden"
               >
                 <div className="flex flex-col">
                   {/* 1. Product image (fixed-height container) */}
@@ -362,7 +356,7 @@ export function ProductPortfolio({ onSelectProduct }: ProductPortfolioProps) {
                     <ArrowUpRight className="w-3 h-3 md:w-3.5 md:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         ) : (

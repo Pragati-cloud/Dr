@@ -258,7 +258,7 @@ export function LocationMap({
         {resolvedPlace && !isAuthOrLoadError && (
           <div className="pointer-events-none absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-2">
             {badgeText ? (
-              <span className="pointer-events-auto rounded-md border border-slate-200/90 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#0B2545] shadow-xs backdrop-blur-xs">
+              <span className="pointer-events-auto rounded-md border border-slate-200/90 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#0B2545] shadow-xs">
                 {badgeText}
               </span>
             ) : (
@@ -276,7 +276,7 @@ export function LocationMap({
                     ? 'Switch to satellite view'
                     : 'Switch to street map view'
                 }
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2 py-1 text-[11px] font-medium text-[#0B2545] shadow-xs backdrop-blur-xs transition-colors hover:border-sky-300 hover:text-sky-700"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2 py-1 text-[11px] font-medium text-[#0B2545] shadow-xs transition-colors hover:border-sky-300 hover:text-sky-700"
               >
                 <Layers className="h-3 w-3 text-sky-700" />
                 <span>{mapTypeId === 'roadmap' ? 'Satellite' : 'Map'}</span>
@@ -286,7 +286,7 @@ export function LocationMap({
                 href={destinationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2 py-1 text-[11px] font-medium text-[#0B2545] shadow-xs backdrop-blur-xs transition-colors hover:border-sky-300 hover:text-sky-700"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2 py-1 text-[11px] font-medium text-[#0B2545] shadow-xs transition-colors hover:border-sky-300 hover:text-sky-700"
               >
                 <Navigation className="h-3 w-3 text-sky-700" />
                 <span>Directions</span>

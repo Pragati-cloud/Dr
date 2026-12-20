@@ -131,38 +131,36 @@ export function Hero({ onSelectProduct, onPartnerInquiry }: HeroProps) {
                 aria-hidden="true"
               />
 
-              {/* Soft studio ground shadow under box */}
+              {/* Soft studio ground shadow under box (radial gradient instead of GPU blur-xl) */}
               <div
-                className="pointer-events-none absolute right-4 sm:right-6 bottom-2 sm:bottom-3 w-[64%] sm:w-[68%] h-5 sm:h-7 rounded-full bg-slate-900/15 blur-xl"
+                className="pointer-events-none absolute right-4 sm:right-6 bottom-2 sm:bottom-3 w-[64%] sm:w-[68%] h-5 sm:h-7 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(15,23,42,0.16) 0%, transparent 72%)',
+                }}
                 aria-hidden="true"
               />
 
-              {/* Animated AIRFORM-B 400 AIRCAPS Transparent Cutout Box */}
-              <motion.button
+              {/* AIRFORM-B 400 AIRCAPS Transparent Cutout Box */}
+              <button
                 type="button"
                 onClick={() => onSelectProduct(featuredProduct)}
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative z-10 w-[64%] sm:w-[72%] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-2xl"
                 aria-label={`Inspect ${featuredProduct.name} specifications`}
               >
                 <img
                   src="/assets/airform-b-400-cutout.png"
                   alt="AIRFORM-B 400 AIRCAPS Packaging"
-                  className="w-full h-auto object-contain drop-shadow-[0_22px_30px_rgba(15,23,42,0.18)] transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="w-full h-auto object-contain sm:drop-shadow-[0_20px_28px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-              </motion.button>
+              </button>
 
-              {/* Floating Tilted Animated Product Portfolio Card */}
+              {/* Floating Tilted Product Portfolio Card (no backdrop-blur or infinite GPU loop on mobile) */}
               <motion.div
-                initial={{ opacity: 0, x: -16, rotate: -4 }}
-                animate={{ opacity: 1, x: 0, y: [0, 4, 0], rotate: -3 }}
-                transition={{
-                  opacity: { duration: 0.45, delay: 0.16 },
-                  x: { duration: 0.45, delay: 0.16 },
-                  y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
-                }}
-                className="absolute left-0 sm:left-2 z-20 w-[158px] sm:w-[235px] bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl sm:rounded-2xl shadow-[0_16px_36px_rgba(15,23,42,0.12)] p-2.5 sm:p-4"
+                initial={{ opacity: 0, x: -12, rotate: -3 }}
+                animate={{ opacity: 1, x: 0, rotate: -3 }}
+                transition={{ duration: 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute left-0 sm:left-2 z-20 w-[158px] sm:w-[235px] bg-white border border-slate-200/90 rounded-xl sm:rounded-2xl shadow-[0_16px_36px_rgba(15,23,42,0.12)] p-2.5 sm:p-4"
               >
                 <div className="flex items-center justify-between mb-1.5 sm:mb-2.5">
                   <div className="flex items-center gap-1.5">
