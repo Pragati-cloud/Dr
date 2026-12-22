@@ -289,6 +289,24 @@ export default function CompanyCompliancePage() {
                       </div>
                     </div>
                   )}
+
+                  {partner.patronsList && partner.patronsList.length > 0 && (
+                    <div className="pt-3 border-t border-slate-200">
+                      <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2.5">
+                        {partner.patronsTitle ?? 'Satisfied Patrons & Clients'}
+                      </h4>
+                      <div className="flex flex-wrap gap-1.5">
+                        {partner.patronsList.map((company) => (
+                          <span
+                            key={company}
+                            className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/90 text-[11px] font-medium text-slate-700"
+                          >
+                            {company}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

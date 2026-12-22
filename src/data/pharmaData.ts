@@ -70,6 +70,8 @@ export interface ManufacturingPartner {
   branchOffices?: string[];
   capabilitiesSummary?: string;
   groupUnits?: { name: string; location: string }[];
+  patronsTitle?: string;
+  patronsList?: string[];
   authSheets?: ManufacturerAuthSheet[];
 }
 
@@ -112,6 +114,33 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       { name: 'Hightech Healthcare', location: 'Kala Amb – 173030 (HP)' },
       { name: 'Symbiosis Bioscience Pvt. Ltd.', location: 'Ahmedabad, Gujarat – 380051' },
       { name: 'Infuze Well Private Limited', location: 'Shahzadpur, Ambala, Haryana' },
+    ],
+    patronsTitle: 'Symbiosis Group Satisfied Patrons (As per Brochure)',
+    patronsList: [
+      'Acme Pharmaceuticals',
+      'Bestochem',
+      'Corona Remedies Pvt. Ltd.',
+      'Galpha Laboratories Limited',
+      'Hegde & Hegde Pharmaceutica LLP',
+      'Lifekyor Pharmaceuticals',
+      'Sarabhai Chemicals',
+      'Wallace Pharmaceuticals Pvt. Ltd.',
+      'AN Pharmaceuticals Pvt. Ltd.',
+      'Cadila Pharmaceuticals Limited',
+      "D.R. John's Lab Healthcare Pvt. Ltd.",
+      'Gufic Biosciences Limited',
+      'Intas Pharmaceuticals Ltd.',
+      'Medley',
+      'Troikaa',
+      'Zydus Healthcare Limited',
+      'Anglo-French',
+      'Comed',
+      'DWD',
+      'Gopal Lifesciences',
+      'Knoll',
+      'Dr. Morepen',
+      'Univentis Medicare Ltd.',
+      'Zota Pharmaceuticals',
     ],
     authSheets: [
       {
@@ -162,6 +191,15 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       'Quality-focused production processes with strict regulatory compliance',
       'Reliable supply capacity supporting consistent commercial availability',
       'Manufacturing partner for AIRFORM-B 200 Aircaps & AIRFORM-B 400 Aircaps',
+    ],
+    patronsTitle: 'Legency Remedies Esteemed Clients (As per Brochure)',
+    patronsList: [
+      'Lupin Pvt. Ltd.',
+      'Cipla Pvt. Ltd.',
+      'Mankind',
+      'Alkem Laboratories',
+      'Rite Labs',
+      'Macleods Pharmaceuticals',
     ],
     authSheets: [
       {
