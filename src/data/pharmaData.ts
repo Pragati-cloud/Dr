@@ -46,6 +46,14 @@ export const COMPANY_CREDENTIALS = {
     'E-1407, Express Green, Sector-1, Vaishali, Ghaziabad, Uttar Pradesh – 201010, India',
 };
 
+export interface ManufacturerAuthSheet {
+  id: string;
+  partner: string;
+  title: string;
+  subtitle: string;
+  image: string;
+}
+
 export interface ManufacturingPartner {
   id: string;
   name: string;
@@ -56,7 +64,13 @@ export interface ManufacturingPartner {
   certifications: string[];
   highlights: string[];
   established?: string;
+  contactPhones?: string;
+  contactEmails?: string;
+  contactPersons?: string;
+  branchOffices?: string[];
+  capabilitiesSummary?: string;
   groupUnits?: { name: string; location: string }[];
+  authSheets?: ManufacturerAuthSheet[];
 }
 
 export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
@@ -72,6 +86,17 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       'Kala Amb, Sirmour, Himachal Pradesh 173030, India',
     ],
     established: '2006',
+    contactPhones: '9340246029, 8878888974, 8819948884',
+    contactEmails: 'business4sym@gmail.com / business.symbiosispharma@gmail.com',
+    contactPersons: 'Khushi Singh / Saarika Sisodiya',
+    capabilitiesSummary:
+      'Pharmaceuticals, Nutraceuticals, Dermaceuticals, Hormones, Soft Gels, Pellets & Medicated Suppositories',
+    branchOffices: [
+      'B2-1107, Palladium, B/h Divya Bhaskar, Makarba, Ahmedabad – 380051',
+      '109, Sector-H, Platinum Paradise, Indore (M.P.) – 452010',
+      '1, Gitanjalli Pally, Noapara, Barasat, Kolkata – 700125',
+      '501, 5th Floor, Twin Tower Plot No-7, Sector-22 IT Park, Panchkula – 134109',
+    ],
     certifications: ['ISO 9001:2015', 'GMP', 'WHO-GMP', 'PIC/S Approved'],
     highlights: [
       'Part of Symbiosis Group (7 manufacturing units across HP, Gujarat & Haryana)',
@@ -88,24 +113,64 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       { name: 'Symbiosis Bioscience Pvt. Ltd.', location: 'Ahmedabad, Gujarat – 380051' },
       { name: 'Infuze Well Private Limited', location: 'Shahzadpur, Ambala, Haryana' },
     ],
+    authSheets: [
+      {
+        id: 'sym-cert',
+        partner: 'Symbiosis Group',
+        title: 'Certifications & Growth Timeline (Est. 2006 – 2025)',
+        subtitle: 'ISO 9001:2015, GMP, WHO & PIC/S Approved',
+        image: '/assets/manufacturers/symbiosis-certifications.webp',
+      },
+      {
+        id: 'sym-units',
+        partner: 'Symbiosis Group',
+        title: 'Seven (7) Manufacturing Units & QC/R&D Overview',
+        subtitle: 'Kala Amb (HP), Ahmedabad (GJ) & Ambala (HR)',
+        image: '/assets/manufacturers/symbiosis-units.webp',
+      },
+      {
+        id: 'sym-offices',
+        partner: 'Symbiosis Group',
+        title: 'Corporate Office, Plant Contacts & Branch Offices',
+        subtitle: 'Plant-I, Plant-II (Saitech Medicare) & Plant-III (Ovation Remedies)',
+        image: '/assets/manufacturers/symbiosis-offices.webp',
+      },
+      {
+        id: 'sym-global',
+        partner: 'Symbiosis Group',
+        title: 'Global Presence & Symbiosis Group Patrons',
+        subtitle: 'Partner group export footprint & industry patrons',
+        image: '/assets/manufacturers/symbiosis-global-patrons.webp',
+      },
+    ],
   },
   {
     id: 'legency',
     name: 'Legency Remedies Pvt. Ltd.',
     shortName: 'Legency Remedies Pvt. Ltd.',
-    unitLabel: 'Manufacturing Partner Unit 2',
+    unitLabel: 'Manufacturing Partner Unit 2 · AIRFORM-B 200 & 400',
     address: 'Village Katha, Tehsil Baddi (or Nalagarh), District Solan, Himachal Pradesh – 173205, India',
     searchQueries: [
       'Legency Remedies Pvt. Ltd., Village Katha, Baddi, Solan, Himachal Pradesh 173205, India',
       'Village Katha, Baddi, Solan, Himachal Pradesh 173205, India',
       'Baddi, Solan, Himachal Pradesh 173205, India',
     ],
+    capabilitiesSummary: 'Committed to Better Health... Always · State-of-the-Art Baddi Manufacturing Facility',
     certifications: ['ISO 9001:2015 Certified', 'GMP Certified', 'WHO-GMP Compliant', 'PIC/S Approved'],
     highlights: [
       'State-of-the-art pharmaceutical manufacturing facility in Baddi pharma hub',
       'Quality-focused production processes with strict regulatory compliance',
       'Reliable supply capacity supporting consistent commercial availability',
-      'Dedicated manufacturing support for respiratory and allied formulations',
+      'Manufacturing partner for AIRFORM-B 200 Aircaps & AIRFORM-B 400 Aircaps',
+    ],
+    authSheets: [
+      {
+        id: 'legency-profile',
+        partner: 'Legency Remedies Pvt. Ltd.',
+        title: 'Legency Remedies Pvt. Ltd. — Official Facility & Certification Profile',
+        subtitle: 'Village Katha, Tehsil Baddi, District Solan (HP) · ISO, GMP, WHO-GMP & PIC/S',
+        image: '/assets/manufacturers/legency-profile.webp',
+      },
     ],
   },
 ];

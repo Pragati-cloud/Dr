@@ -14,6 +14,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ComplianceMatrix } from '@/components/ComplianceMatrix';
 import { Footer } from '@/components/Footer';
+import { ManufacturerAuthGallery } from '@/components/ManufacturerAuthGallery';
 import { Navbar } from '@/components/Navbar';
 import {
   COMPANY_CREDENTIALS,
@@ -234,6 +235,42 @@ export default function CompanyCompliancePage() {
                     ))}
                   </ul>
 
+                  {(partner.contactPhones || partner.contactEmails || partner.branchOffices) && (
+                    <div className="pt-3 border-t border-slate-200 space-y-2 text-xs">
+                      <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider">
+                        Partner Contact &amp; Office Details
+                      </h4>
+                      {partner.contactPersons && (
+                        <div className="text-slate-700">
+                          <span className="font-semibold text-[#0F172A]">Contact Persons:</span>{' '}
+                          {partner.contactPersons}
+                        </div>
+                      )}
+                      {partner.contactPhones && (
+                        <div className="text-slate-700 font-mono text-[11.5px]">
+                          <span className="font-sans font-semibold text-[#0F172A]">Phone:</span>{' '}
+                          {partner.contactPhones}
+                        </div>
+                      )}
+                      {partner.contactEmails && (
+                        <div className="text-slate-700 break-all">
+                          <span className="font-semibold text-[#0F172A]">Email:</span>{' '}
+                          {partner.contactEmails}
+                        </div>
+                      )}
+                      {partner.branchOffices && (
+                        <div className="pt-1">
+                          <div className="font-semibold text-[#0F172A] mb-1">Branch Offices:</div>
+                          <ul className="space-y-1 text-[11.5px] text-slate-600">
+                            {partner.branchOffices.map((branch) => (
+                              <li key={branch}>• {branch}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {partner.groupUnits && (
                     <div className="pt-3 border-t border-slate-200">
                       <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2.5">
@@ -256,6 +293,9 @@ export default function CompanyCompliancePage() {
               ))}
             </div>
           </section>
+
+          {/* Official Manufacturer Authentication & Credential Sheets */}
+          <ManufacturerAuthGallery />
 
           {/* Searchable Portfolio Matrix */}
           <ComplianceMatrix />
