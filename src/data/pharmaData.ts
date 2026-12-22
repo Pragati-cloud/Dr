@@ -71,6 +71,7 @@ export interface ManufacturingPartner {
   capabilitiesSummary?: string;
   groupUnits?: { name: string; location: string }[];
   patronsTitle?: string;
+  patronsImage?: string;
   patronsList?: string[];
   authSheets?: ManufacturerAuthSheet[];
 }
@@ -116,6 +117,7 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       { name: 'Infuze Well Private Limited', location: 'Shahzadpur, Ambala, Haryana' },
     ],
     patronsTitle: 'Symbiosis Group Satisfied Patrons (As per Brochure)',
+    patronsImage: '/assets/manufacturers/symbiosis-patrons-grid.webp',
     patronsList: [
       'Acme Pharmaceuticals',
       'Bestochem',
@@ -193,6 +195,7 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       'Manufacturing partner for AIRFORM-B 200 Aircaps & AIRFORM-B 400 Aircaps',
     ],
     patronsTitle: 'Legency Remedies Esteemed Clients (As per Brochure)',
+    patronsImage: '/assets/manufacturers/legency-clients-grid.webp',
     patronsList: [
       'Lupin Pvt. Ltd.',
       'Cipla Pvt. Ltd.',

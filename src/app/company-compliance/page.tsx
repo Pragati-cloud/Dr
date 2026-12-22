@@ -1,14 +1,20 @@
 import {
   ArrowRight,
   Award,
+  Building2,
   CheckCircle2,
   Factory,
   FileBadge,
   FileText,
   Handshake,
+  Headphones,
   Home,
+  Mail,
   MapPin,
+  Phone,
   ShieldCheck,
+  User,
+  Users,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -184,100 +190,140 @@ export default function CompanyCompliancePage() {
               {MANUFACTURING_PARTNERS.map((partner) => (
                 <div
                   key={partner.id}
-                  className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+                  className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_12px_36px_rgba(15,23,42,0.06)] grid grid-cols-1 lg:grid-cols-12 items-stretch"
                 >
-                  {/* Left Column: Identity, Address, Certifications, Highlights & Contacts */}
-                  <div className="lg:col-span-5 space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="inline-flex px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[11px] font-semibold text-[#0052CC] mb-2">
-                          {partner.unitLabel}
-                        </span>
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
-                          {partner.name}
-                        </h3>
-                        {partner.shortName !== partner.name && (
-                          <p className="text-xs font-medium text-slate-500 mt-0.5">
-                            {partner.shortName}
-                            {partner.established ? ` · Est. ${partner.established}` : ''}
-                          </p>
-                        )}
+                  {/* Left Column: Icy-Blue Identity, Certs, About the Facility & Dark-Navy Contact Box */}
+                  <div className="lg:col-span-5 bg-gradient-to-br from-[#F2F7FF] via-[#F9FBFF] to-[#EBF3FE] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <span className="inline-flex px-3 py-1 rounded-full bg-[#DCEBFF] border border-blue-200/70 text-[11px] font-semibold text-[#0052CC] mb-2.5">
+                            {partner.unitLabel}
+                          </span>
+                          <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] leading-tight">
+                            {partner.name}
+                          </h3>
+                          {partner.shortName !== partner.name && (
+                            <p className="text-xs font-medium text-slate-600 mt-1">
+                              {partner.shortName}
+                              {partner.established ? ` · Est. ${partner.established}` : ''}
+                            </p>
+                          )}
+                        </div>
+                        <div className="w-10 h-10 rounded-xl bg-white border border-blue-100 shadow-2xs flex items-center justify-center text-[#0052CC] shrink-0">
+                          <Factory className="w-5 h-5" />
+                        </div>
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
-                        <Factory className="w-5 h-5" />
+
+                      <div className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700 leading-snug">
+                        <MapPin className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
+                        <span>{partner.address}</span>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        {partner.certifications.map((cert) => (
+                          <span
+                            key={cert}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-emerald-200/90 text-[11.5px] font-semibold text-emerald-900 shadow-2xs"
+                          >
+                            <Award className="w-3.5 h-3.5 text-emerald-600" />
+                            <span>{cert}</span>
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* About the Facility Box */}
+                      <div className="bg-gradient-to-br from-white via-[#F7FAFF] to-[#EAF3FF] border border-blue-100/90 rounded-2xl p-4 shadow-2xs space-y-3">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                            <Building2 className="w-4 h-4" />
+                          </div>
+                          <h4 className="font-display text-sm sm:text-[15px] font-bold text-[#0F172A]">
+                            About the Facility
+                          </h4>
+                        </div>
+                        <ul className="space-y-2">
+                          {partner.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2 text-xs sm:text-[12.5px] text-slate-700 leading-snug"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-                      <MapPin className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
-                      <span>{partner.address}</span>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {partner.certifications.map((cert) => (
-                        <span
-                          key={cert}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800"
-                        >
-                          <Award className="w-3 h-3 text-emerald-600" />
-                          <span>{cert}</span>
-                        </span>
-                      ))}
-                    </div>
-
-                    <ul className="space-y-2 pt-1">
-                      {partner.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
+                    {/* Dark Navy Partner Contact Details Box */}
                     {(partner.contactPhones || partner.contactEmails) && (
-                      <div className="pt-3 border-t border-slate-200 space-y-1.5 text-xs">
-                        <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider">
-                          Partner Contact Details
-                        </h4>
-                        {partner.contactPersons && (
-                          <div className="text-slate-700">
-                            <span className="font-semibold text-[#0F172A]">Contact Persons:</span>{' '}
-                            {partner.contactPersons}
-                          </div>
-                        )}
-                        {partner.contactPhones && (
-                          <div className="text-slate-700 font-mono text-[11.5px]">
-                            <span className="font-sans font-semibold text-[#0F172A]">Phone:</span>{' '}
-                            {partner.contactPhones}
-                          </div>
-                        )}
-                        {partner.contactEmails && (
-                          <div className="text-slate-700 break-all">
-                            <span className="font-semibold text-[#0F172A]">Email:</span>{' '}
-                            {partner.contactEmails}
-                          </div>
-                        )}
+                      <div className="rounded-2xl bg-gradient-to-br from-[#0B2E59] via-[#0E3A6E] to-[#0A2547] text-white p-4 sm:p-5 shadow-md space-y-3.5">
+                        <div className="flex items-center gap-2.5">
+                          <Headphones className="w-4 h-4 text-sky-300 shrink-0" />
+                          <h4 className="font-display text-sm font-bold text-white">
+                            Partner Contact Details
+                          </h4>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-0 sm:divide-x sm:divide-white/15 text-[11px]">
+                          {partner.contactPersons && (
+                            <div className="sm:pr-3 space-y-1">
+                              <div className="flex items-center gap-1.5 text-sky-200 font-semibold">
+                                <User className="w-3.5 h-3.5 shrink-0" />
+                                <span>Contact Persons</span>
+                              </div>
+                              <div className="text-white/95 leading-snug">
+                                {partner.contactPersons}
+                              </div>
+                            </div>
+                          )}
+                          {partner.contactPhones && (
+                            <div className="sm:px-3 space-y-1">
+                              <div className="flex items-center gap-1.5 text-sky-200 font-semibold">
+                                <Phone className="w-3.5 h-3.5 shrink-0" />
+                                <span>Phone</span>
+                              </div>
+                              <div className="font-mono text-white/95 leading-snug">
+                                {partner.contactPhones}
+                              </div>
+                            </div>
+                          )}
+                          {partner.contactEmails && (
+                            <div className="sm:pl-3 space-y-1 min-w-0">
+                              <div className="flex items-center gap-1.5 text-sky-200 font-semibold">
+                                <Mail className="w-3.5 h-3.5 shrink-0" />
+                                <span>Email</span>
+                              </div>
+                              <div className="text-white/95 leading-snug break-all">
+                                {partner.contactEmails}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>
 
                   {/* Right Column: Branch Offices, Group Units & Satisfied Patrons / Esteemed Clients */}
-                  <div className="lg:col-span-7 lg:border-l lg:border-slate-200 lg:pl-6 space-y-5">
+                  <div className="lg:col-span-7 bg-white p-5 sm:p-7 lg:border-l lg:border-slate-200/90 space-y-6">
                     {partner.branchOffices && (
                       <div>
-                        <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">
-                          Branch Offices
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                            <MapPin className="w-4 h-4" />
+                          </div>
+                          <h4 className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
+                            Branch Offices
+                          </h4>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {partner.branchOffices.map((branch) => (
                             <div
                               key={branch}
-                              className="bg-slate-50/80 border border-slate-200/80 rounded-lg px-3 py-2 text-[11.5px] text-slate-600 leading-snug"
+                              className="flex items-start gap-2.5 bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 leading-snug"
                             >
-                              {branch}
+                              <MapPin className="w-3.5 h-3.5 text-[#0052CC] shrink-0 mt-0.5" />
+                              <span>{branch}</span>
                             </div>
                           ))}
                         </div>
@@ -285,39 +331,74 @@ export default function CompanyCompliancePage() {
                     )}
 
                     {partner.groupUnits && (
-                      <div className={partner.branchOffices ? 'pt-3 border-t border-slate-200' : ''}>
-                        <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2.5">
-                          Symbiosis Group Manufacturing Units (Group Overview)
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {partner.groupUnits.map((unit) => (
+                      <div className={partner.branchOffices ? 'pt-5 border-t border-slate-200/80' : ''}>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                            <Factory className="w-4 h-4" />
+                          </div>
+                          <h4 className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
+                            Symbiosis Group Manufacturing Units{' '}
+                            <span className="font-normal text-slate-500 text-xs">(Group Overview)</span>
+                          </h4>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {partner.groupUnits.map((unit, uIdx) => (
                             <div
                               key={unit.name}
-                              className="bg-slate-50/80 border border-slate-200/80 rounded-lg px-3 py-2 text-xs"
+                              className={`flex items-start gap-2.5 rounded-xl px-3.5 py-2.5 border text-xs ${
+                                uIdx === 0
+                                  ? 'bg-[#EAF3FF] border-blue-200 shadow-2xs'
+                                  : 'bg-slate-50/70 border-slate-200/90'
+                              }`}
                             >
-                              <div className="font-semibold text-[#0F172A]">{unit.name}</div>
-                              <div className="text-slate-500 mt-0.5">{unit.location}</div>
+                              <div className="w-7 h-7 rounded-lg bg-white border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0 mt-0.5">
+                                <Factory className="w-3.5 h-3.5" />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="font-bold text-[#0F172A] leading-snug">
+                                  {unit.name}
+                                </div>
+                                <div className="text-[11px] text-slate-500 mt-0.5">
+                                  {unit.location}
+                                </div>
+                              </div>
                             </div>
                           ))}
                         </div>
                       </div>
                     )}
 
-                    {partner.patronsList && partner.patronsList.length > 0 && (
-                      <div className={partner.groupUnits || partner.branchOffices ? 'pt-3 border-t border-slate-200' : ''}>
-                        <h4 className="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2.5">
-                          {partner.patronsTitle ?? 'Satisfied Patrons & Clients'}
-                        </h4>
-                        <div className="flex flex-wrap gap-1.5">
-                          {partner.patronsList.map((company) => (
-                            <span
-                              key={company}
-                              className="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50/60 border border-blue-100 text-[11px] font-medium text-[#0F172A]"
-                            >
-                              {company}
-                            </span>
-                          ))}
+                    {(partner.patronsImage || (partner.patronsList && partner.patronsList.length > 0)) && (
+                      <div className={partner.groupUnits || partner.branchOffices ? 'pt-5 border-t border-slate-200/80' : ''}>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                            <Users className="w-4 h-4" />
+                          </div>
+                          <h4 className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
+                            {partner.patronsTitle ?? 'Satisfied Patrons & Clients'}
+                          </h4>
                         </div>
+                        {partner.patronsImage ? (
+                          <div className="rounded-xl border border-slate-200/90 bg-white p-2 sm:p-3 shadow-2xs overflow-hidden">
+                            <img
+                              src={partner.patronsImage}
+                              alt={partner.patronsTitle ?? `${partner.name} patrons and clients`}
+                              loading="lazy"
+                              className="w-full h-auto object-contain rounded-lg"
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex flex-wrap gap-2">
+                            {partner.patronsList?.map((company) => (
+                              <span
+                                key={company}
+                                className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#F4F8FF] border border-blue-100/90 text-[11.5px] font-semibold text-[#0F172A]"
+                              >
+                                {company}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
