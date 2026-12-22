@@ -254,6 +254,31 @@ export default function CompanyCompliancePage() {
                           ))}
                         </ul>
                       </div>
+
+                      {/* Branch Offices (fills empty space above Partner Contact Details) */}
+                      {partner.branchOffices && (
+                        <div className="bg-white/90 border border-blue-100/90 rounded-2xl p-4 shadow-2xs space-y-2.5">
+                          <div className="flex items-center gap-2.5">
+                            <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
+                              <MapPin className="w-4 h-4" />
+                            </div>
+                            <h4 className="font-display text-sm font-bold text-[#0F172A]">
+                              Branch Offices
+                            </h4>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {partner.branchOffices.map((branch) => (
+                              <div
+                                key={branch}
+                                className="flex items-start gap-2 bg-slate-50/80 border border-slate-200/80 rounded-xl px-3 py-2 text-[11px] text-slate-700 leading-snug"
+                              >
+                                <MapPin className="w-3 h-3 text-[#0052CC] shrink-0 mt-0.5" />
+                                <span>{branch}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Dark Navy Partner Contact Details Box */}
@@ -304,34 +329,10 @@ export default function CompanyCompliancePage() {
                     )}
                   </div>
 
-                  {/* Right Column: Branch Offices, Group Units & Satisfied Patrons / Esteemed Clients */}
+                  {/* Right Column: Group Units & Satisfied Patrons / Esteemed Clients */}
                   <div className="lg:col-span-7 bg-white p-5 sm:p-7 lg:border-l lg:border-slate-200/90 space-y-6">
-                    {partner.branchOffices && (
-                      <div>
-                        <div className="flex items-center gap-2.5 mb-3">
-                          <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
-                            <MapPin className="w-4 h-4" />
-                          </div>
-                          <h4 className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
-                            Branch Offices
-                          </h4>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {partner.branchOffices.map((branch) => (
-                            <div
-                              key={branch}
-                              className="flex items-start gap-2.5 bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 leading-snug"
-                            >
-                              <MapPin className="w-3.5 h-3.5 text-[#0052CC] shrink-0 mt-0.5" />
-                              <span>{branch}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
                     {partner.groupUnits && (
-                      <div className={partner.branchOffices ? 'pt-5 border-t border-slate-200/80' : ''}>
+                      <div>
                         <div className="flex items-center gap-2.5 mb-3">
                           <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
                             <Factory className="w-4 h-4" />
@@ -369,7 +370,7 @@ export default function CompanyCompliancePage() {
                     )}
 
                     {(partner.patronsImage || (partner.patronsList && partner.patronsList.length > 0)) && (
-                      <div className={partner.groupUnits || partner.branchOffices ? 'pt-5 border-t border-slate-200/80' : ''}>
+                      <div className={partner.groupUnits ? 'pt-5 border-t border-slate-200/80' : ''}>
                         <div className="flex items-center gap-2.5 mb-3">
                           <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052CC] shrink-0">
                             <Users className="w-4 h-4" />
