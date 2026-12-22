@@ -116,7 +116,7 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       { name: 'Symbiosis Bioscience Pvt. Ltd.', location: 'Ahmedabad, Gujarat – 380051' },
       { name: 'Infuze Well Private Limited', location: 'Shahzadpur, Ambala, Haryana' },
     ],
-    patronsTitle: 'Symbiosis Group Satisfied Patrons (As per Brochure)',
+    patronsTitle: 'Symbiosis Group Satisfied Patrons',
     patronsImage: '/assets/manufacturers/symbiosis-patrons-grid.webp',
     patronsList: [
       'Acme Pharmaceuticals',
@@ -194,7 +194,7 @@ export const MANUFACTURING_PARTNERS: ManufacturingPartner[] = [
       'Reliable supply capacity supporting consistent commercial availability',
       'Manufacturing partner for AIRFORM-B 200 Aircaps & AIRFORM-B 400 Aircaps',
     ],
-    patronsTitle: 'Legency Remedies Esteemed Clients (As per Brochure)',
+    patronsTitle: 'Legency Remedies Esteemed Clients',
     patronsImage: '/assets/manufacturers/legency-clients-grid.webp',
     patronsList: [
       'Lupin Pvt. Ltd.',
