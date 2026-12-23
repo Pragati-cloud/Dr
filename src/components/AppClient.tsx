@@ -132,6 +132,7 @@ export function AppClient({ mapsApiKey }: AppClientProps) {
               onSelectProduct={setSelectedProduct}
               onPartnerInquiry={handlePartnerInquiry}
             />
+            <AboutMission />
             <DistributorHighlights />
             <ProductPortfolio onSelectProduct={setSelectedProduct} />
             <DistributionCta
@@ -139,7 +140,6 @@ export function AppClient({ mapsApiKey }: AppClientProps) {
               onSelectProduct={setSelectedProduct}
             />
             <PartnersAndManufacturing onSelectPartnershipType={handleSelectPartnershipType} />
-            <AboutMission />
             <BrochureGallery />
             <ContactSection
               preselectedRole={enquiryRole}
