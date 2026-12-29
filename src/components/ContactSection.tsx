@@ -16,7 +16,7 @@ import { PARTNERSHIP_CATEGORIES, PRODUCTS } from '../data/pharmaData';
 import { LocationMap } from './LocationMap';
 
 const ENQUIRY_EMAIL = 'pragatimishra729@gmail.com';
-const WEB3FORMS_ACCESS_KEY = '61e602b4-e79c-402f-b94a-543e4844bdfe';
+const SPLITFORMS_ACCESS_KEY = 'd1dba1bcd67b4c1f8aa52b757e6841bd';
 
 const MARKETING_OFFICE_QUERIES = [
   'Express Green, Sector 1, Vaishali, Ghaziabad, Uttar Pradesh 201010, India',
@@ -152,12 +152,11 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
     try {
       const timestampIst = getIstTimestamp();
       const formData = new FormData();
-      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('access_key', SPLITFORMS_ACCESS_KEY);
       formData.append(
         'subject',
         `AIR Pharmaceuticals Enquiry: ${form.role} (${form.organization}) [${timestampIst}]`
       );
-      formData.append('from_name', 'AIR Pharmaceuticals Portal');
       formData.append('submitted_at_ist', timestampIst);
       formData.append('name', form.fullName);
       formData.append('firm', form.organization);
@@ -170,18 +169,22 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
       formData.append('product', form.productInterest);
       formData.append('message', form.message);
 
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('https://splitforms.com/api/submit', {
         method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
         body: formData,
       });
 
       const data = (await response.json().catch(() => null)) as {
         success?: boolean;
+        error?: string;
         message?: string;
       } | null;
 
-      if (!response.ok || !data?.success) {
-        throw new Error(data?.message || 'Submission failed');
+      if (!response.ok || data?.success === false) {
+        throw new Error(data?.message || data?.error || 'Submission failed');
       }
       setSubmitted(true);
     } catch (err) {
