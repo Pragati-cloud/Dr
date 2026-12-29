@@ -15,8 +15,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PARTNERSHIP_CATEGORIES, PRODUCTS } from '../data/pharmaData';
 import { LocationMap } from './LocationMap';
 
-const ENQUIRY_EMAIL = 'pragatimishra729@gmail.com';
-const SPLITFORMS_ACCESS_KEY = 'd1dba1bcd67b4c1f8aa52b757e6841bd';
+const ENQUIRY_EMAIL = 'airpharmaceuticals26@gmail.com';
+const SPLITFORMS_ACCESS_KEY = '59faed1e95924000acb2a8829a553b2e';
 
 const MARKETING_OFFICE_QUERIES = [
   'Express Green, Sector 1, Vaishali, Ghaziabad, Uttar Pradesh 201010, India',
