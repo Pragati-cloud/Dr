@@ -11,7 +11,7 @@ import {
   Phone,
   ShieldCheck,
 } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PARTNERSHIP_CATEGORIES, PRODUCTS } from '../data/pharmaData';
 import { LocationMap } from './LocationMap';
 
@@ -67,6 +67,13 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (submitted) {
+      confirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [submitted]);
 
   useEffect(() => {
     if (preselectedRole) {
@@ -142,6 +149,7 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     const validationErrors = validate();
     setErrors(validationErrors);
     setSubmitError(null);
@@ -331,12 +339,15 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
               <div className="h-1.5 w-full bg-gradient-to-r from-[#0B2545] via-sky-600 to-cyan-500" />
               <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                 {submitted ? (
-                  <div className="py-12 text-center max-w-md mx-auto space-y-4">
+                  <div
+                    ref={confirmationRef}
+                    className="py-12 text-center max-w-md mx-auto space-y-4 scroll-mt-24"
+                  >
                     <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-700">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <h3 className="font-display text-xl font-bold text-[#0B2545]">
-                      Enquiry Details Recorded
+                      Enquiry Sent Successfully
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed">
                       Thank you,{' '}
@@ -344,7 +355,7 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                       <span className="font-medium text-slate-800">{form.role.toLowerCase()}</span>{' '}
                       enquiry regarding{' '}
                       <span className="font-medium text-slate-800">{form.productInterest}</span> has
-                      been prepared for our Vaishali marketing office.
+                      been submitted to our Vaishali marketing office.
                     </p>
                     <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-left text-xs text-slate-600 space-y-1.5">
                       <div>
@@ -371,7 +382,21 @@ export function ContactSection({ preselectedRole, preselectedProduct }: ContactS
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+                  <form
+                    action="https://splitforms.com/api/submit"
+                    method="POST"
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-3.5"
+                  >
+                    <input type="hidden" name="access_key" value={SPLITFORMS_ACCESS_KEY} />
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      style={{ display: 'none' }}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
                     <div className="pb-3 border-b border-slate-200">
                       <h3 className="font-display text-lg font-bold text-[#0B2545]">
                         Distributor Onboarding &amp; Bulk Quotation Enquiry
