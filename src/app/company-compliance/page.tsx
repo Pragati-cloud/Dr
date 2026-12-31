@@ -329,12 +329,20 @@ export default function CompanyCompliancePage() {
                           </h4>
                         </div>
                         {partner.patronsImage ? (
-                          <div className="rounded-xl border border-slate-200/90 bg-white p-2 sm:p-2.5 shadow-2xs overflow-hidden max-w-md mx-auto">
+                          <div
+                            className={`rounded-xl border border-slate-200/90 bg-white shadow-2xs overflow-hidden ${
+                              partner.id === 'symbiosis'
+                                ? 'p-2 sm:p-2.5 max-w-md mx-auto'
+                                : 'p-2 sm:p-3'
+                            }`}
+                          >
                             <img
                               src={partner.patronsImage}
                               alt={partner.patronsTitle ?? `${partner.name} patrons and clients`}
                               loading="lazy"
-                              className="w-full h-auto max-h-[260px] object-contain rounded-lg"
+                              className={`w-full h-auto object-contain rounded-lg ${
+                                partner.id === 'symbiosis' ? 'max-h-[260px]' : ''
+                              }`}
                             />
                           </div>
                         ) : (
