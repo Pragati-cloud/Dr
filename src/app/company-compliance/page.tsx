@@ -7,13 +7,9 @@ import {
   FileBadge,
   FileText,
   Handshake,
-  Headphones,
   Home,
-  Mail,
   MapPin,
-  Phone,
   ShieldCheck,
-  User,
   Users,
 } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -280,53 +276,6 @@ export default function CompanyCompliancePage() {
                         </div>
                       )}
                     </div>
-
-                    {/* Dark Navy Partner Contact Details Box */}
-                    {(partner.contactPhones || partner.contactEmails) && (
-                      <div className="rounded-2xl bg-gradient-to-br from-[#0B2E59] via-[#0E3A6E] to-[#0A2547] text-white p-4 sm:p-5 shadow-md space-y-3.5">
-                        <div className="flex items-center gap-2.5">
-                          <Headphones className="w-4 h-4 text-sky-300 shrink-0" />
-                          <h4 className="font-display text-sm font-bold text-white">
-                            Partner Contact Details
-                          </h4>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-0 sm:divide-x sm:divide-white/15 text-[11px]">
-                          {partner.contactPersons && (
-                            <div className="sm:pr-3 space-y-1">
-                              <div className="flex items-center gap-1.5 text-sky-200 font-semibold">
-                                <User className="w-3.5 h-3.5 shrink-0" />
-                                <span>Contact Persons</span>
-                              </div>
-                              <div className="text-white/95 leading-snug">
-                                {partner.contactPersons}
-                              </div>
-                            </div>
-                          )}
-                          {partner.contactPhones && (
-                            <div className="sm:px-3 space-y-1">
-                              <div className="flex items-center gap-1.5 text-sky-200 font-semibold">
-                                <Phone className="w-3.5 h-3.5 shrink-0" />
-                                <span>Phone</span>
-                              </div>
-                              <div className="font-mono text-white/95 leading-snug">
-                                {partner.contactPhones}
-                              </div>
-                            </div>
-                          )}
-                          {partner.contactEmails && (
-                            <div className="sm:pl-3 space-y-1 min-w-0">
-                              <div className="flex items-center gap-1.5 text-sky-200 font-semibold">
-                                <Mail className="w-3.5 h-3.5 shrink-0" />
-                                <span>Email</span>
-                              </div>
-                              <div className="text-white/95 leading-snug break-all">
-                                {partner.contactEmails}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
                   </div>
 
                   {/* Right Column: Group Units & Satisfied Patrons / Esteemed Clients */}
@@ -380,12 +329,12 @@ export default function CompanyCompliancePage() {
                           </h4>
                         </div>
                         {partner.patronsImage ? (
-                          <div className="rounded-xl border border-slate-200/90 bg-white p-2 sm:p-3 shadow-2xs overflow-hidden">
+                          <div className="rounded-xl border border-slate-200/90 bg-white p-2 sm:p-2.5 shadow-2xs overflow-hidden max-w-md mx-auto">
                             <img
                               src={partner.patronsImage}
                               alt={partner.patronsTitle ?? `${partner.name} patrons and clients`}
                               loading="lazy"
-                              className="w-full h-auto object-contain rounded-lg"
+                              className="w-full h-auto max-h-[260px] object-contain rounded-lg"
                             />
                           </div>
                         ) : (
